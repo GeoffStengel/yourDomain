@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Prototype support | YourDomain</title>
+  <!-- THEME BOOTSTRAP START -->
+  <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
+  <!-- THEME BOOTSTRAP END -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body>
+  <!-- SITE NAVIGATION START -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner page-width">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
+      <div id="header-actions"></div>
+    </div>
+    <nav class="primary-nav page-width" aria-label="Main navigation">
+        <a href="../index.html">Discover</a>
+        <a href="../pages/dashboard.html">My domains</a>
+        <a href="../pages/about.html">How it works</a>
+        <a href="../pages/checkout.html" class="cart-nav-link">Cart</a>
+    </nav>
+  </header>
+  <p id="header-wallet-status" class="page-width status" role="status"></p>
+  <!-- SITE NAVIGATION END -->
+
+  <!-- PAGE CONTENT START -->
+
+  <main id="main-content" class="page-width page-main" tabindex="-1">
+    <div class="page-heading"><h1>Help</h1></div>
+    <div class="section-stack">
+      <section class="panel content-panel">
+        <h2>From registration to ownership</h2>
+        <ol class="registration-steps">
+          <li>Search for a name and add it to your cart.</li>
+          <li>Connect the demo wallet. Choose standard pricing or verify the optional discount with a simulated 1 MOOP balance.</li>
+          <li>Review the ETH registration fee and gas estimate, then register in the demo.</li>
+          <li>Open My domains to compare the simulated NFT owner and resolved ETH address. After a transfer, search again to see the new address.</li>
+        </ol>
+        <a class="text-link touch-link" href="./about.html">How ownership works</a>
+      </section>
+      <section class="panel content-panel">
+        <h2>Reset the simulation</h2>
+        <p>Clear the demo wallet, cart, holdings and records saved in this browser.</p>
+        <button type="button" class="button-secondary" id="reset-demo">Reset demo data</button>
+        <p id="reset-status" class="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <!-- PAGE CONTENT END -->
+
+  <!-- SITE FOOTER START -->
+  <footer class="site-footer">
+    <div class="page-width site-footer-inner">
+      <p>Prototype v0.3.2 · Local simulation</p>
+      <nav aria-label="Footer navigation">
+        <a href="../pages/about.html#ownership-security">Security</a>
+        <a href="../pages/support.html" aria-current="page">Documentation</a>
+        <a href="../policies/terms.html">Terms</a>
+        <a href="../policies/privacy.html">Privacy</a>
+        <a href="../policies/registration-policy.html">Registration policy</a>
+        <a href="../pages/marketplace.html">Marketplace</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- SITE FOOTER END -->
+</body>
+</html>

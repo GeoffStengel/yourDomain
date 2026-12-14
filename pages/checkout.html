@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Demo checkout | YourDomain</title>
+  <!-- THEME BOOTSTRAP START -->
+  <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
+  <!-- THEME BOOTSTRAP END -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body>
+  <!-- SITE NAVIGATION START -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner page-width">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
+      <div id="header-actions"></div>
+    </div>
+    <nav class="primary-nav page-width" aria-label="Main navigation">
+        <a href="../index.html">Discover</a>
+        <a href="../pages/dashboard.html">My domains</a>
+        <a href="../pages/about.html">How it works</a>
+        <a href="../pages/checkout.html" aria-current="page" class="cart-nav-link">Cart</a>
+    </nav>
+  </header>
+  <p id="header-wallet-status" class="page-width status" role="status"></p>
+  <!-- SITE NAVIGATION END -->
+
+  <!-- PAGE CONTENT START -->
+
+  <main id="main-content" class="page-width page-main" tabindex="-1">
+    <div class="page-heading"><h1>Registration checkout</h1><p>Choose standard pricing or check the optional MOOP discount.</p></div>
+    <div class="checkout-layout">
+      <div class="section-stack checkout-steps">
+        <section class="panel" aria-labelledby="cart-heading">
+          <h2 id="cart-heading">Your demo cart</h2>
+          <ul id="cart-items" class="plain-list"></ul>
+          <p id="empty-cart">Your demo cart is empty. <a class="text-link touch-link" href="../index.html">Find a name</a></p>
+        </section>
+        <section class="panel" id="wallet" aria-labelledby="wallet-heading" tabindex="-1">
+          <h2 id="wallet-heading">Demo wallet</h2>
+          <div class="wallet-controls">
+            <p id="demo-wallet-status">Disconnected</p>
+            <button type="button" class="button-secondary" id="connect-demo-wallet">Connect demo wallet</button>
+          </div>
+          <label for="registration-price-mode">Registration price</label>
+          <select id="registration-price-mode">
+            <option value="standard">Standard</option><option value="moop">MOOP discount · 20%</option>
+          </select>
+          <section id="demo-discount-controls" aria-label="Optional discount" hidden>
+            <p>Hold at least 1 MOOP for the demo discount. Tokens stay in the wallet.</p>
+            <label for="demo-moop-balance">Simulated wallet balance</label>
+            <div class="discount-actions">
+              <select id="demo-moop-balance"><option value="0">0 MOOP</option><option value="1">1 MOOP</option><option value="unavailable">Lookup unavailable</option></select>
+              <button type="button" class="button-secondary" id="verify-demo-discount">Verify MOOP</button>
+            </div>
+            <p id="demo-discount-status" class="field-hint">Awaiting verification</p>
+          </section>
+        </section>
+      </div>
+      <section class="panel order-summary" aria-labelledby="fees-heading">
+        <h2 id="fees-heading">Cost breakdown</h2>
+        <p>Ethereum mainnet · Demo estimate</p>
+        <dl class="fees">
+          <div><dt>Standard price</dt><dd id="standard-fee">0 ETH</dd></div>
+          <div id="discount-row" hidden><dt>MOOP discount · 20%</dt><dd id="discount-fee">0 ETH</dd></div>
+          <div><dt>One-time registration</dt><dd id="registration-fee">0 ETH</dd></div>
+          <div><dt>Estimated Ethereum gas</dt><dd id="network-fee">0 ETH</dd></div>
+          <div><dt>Annual renewal fee</dt><dd>0 ETH</dd></div>
+          <div class="fees-total"><dt>Estimated total</dt><dd id="checkout-total">0 ETH</dd></div>
+        </dl>
+        <p class="field-hint">Both prices buy the same permanent ownership. Your wallet would pay gas separately in production.</p>
+        <button type="button" id="confirm-demo-registration" disabled>Register in demo</button>
+        <p class="field-hint">Saves your domain in this browser.</p>
+        <p id="checkout-status" class="status" role="status"></p>
+        <a id="view-demo-domains" class="button button-secondary" href="./dashboard.html" hidden>View my demo domains</a>
+      </section>
+    </div>
+  </main>
+  <!-- PAGE CONTENT END -->
+
+  <!-- SITE FOOTER START -->
+  <footer class="site-footer">
+    <div class="page-width site-footer-inner">
+      <p>Prototype v0.3.2 · Local simulation</p>
+      <nav aria-label="Footer navigation">
+        <a href="../pages/about.html#ownership-security">Security</a>
+        <a href="../pages/support.html">Documentation</a>
+        <a href="../policies/terms.html">Terms</a>
+        <a href="../policies/privacy.html">Privacy</a>
+        <a href="../policies/registration-policy.html">Registration policy</a>
+        <a href="../pages/marketplace.html">Marketplace</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- SITE FOOTER END -->
+</body>
+</html>

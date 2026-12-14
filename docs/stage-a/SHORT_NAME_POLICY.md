@@ -1,0 +1,22 @@
+# Stage A · Short-name registration policy
+
+**Working launch candidate.** Accept canonical labels from three characters upward, subject to the final upper bound and character rules. Reject one- and two-character labels in quotes and minting and report them as unavailable. Unissued labels have no token, owner, receivable payment destination, reserved beneficiary or privately saleable allocation. This research adds no activation role.
+
+| Policy | Advantages | Irreversible costs and risks |
+| --- | --- | --- |
+| Permanently exclude both lengths | Smallest implementation and no release authority. | Permanently forfeits use and revenue. An incompatible successor could cause namespace confusion. |
+| Initially withhold, then allow public activation | Defers allocation and lets wallets and operations mature. | Adds timing, authority and liveness decisions. Opening is final. A compromised proposer might accelerate release and well-funded actors may capture supply. |
+| Enable at substantially higher immutable prices | One universal rule and no future activation role. | Exposes the scarcest labels at launch, gives wealthier buyers an advantage and cannot correct an early pricing mistake. No price is proposed for either class. |
+
+## Preferred experiment for owner review
+
+Compare two independent monotonic flags with one combined flag. One combined release has fewer transitions, a single public starting line and one concentrated demand spike. Independent releases permit observing two-character demand before exposing the smallest class. They add a second scheduling decision, more state and potential preferential timing. Prefer independent prices and openings if the added discretion is acceptable. Otherwise compare a combined immutable schedule or permanent exclusion.
+
+- **Authority.** A precommitted public time with permissionless execution removes a timing key but assumes readiness at deployment. A second candidate permits a narrowly scoped multisig to schedule a class-wide release after a minimum public delay. Anyone may execute the exact scheduled action once due. Require an event with length, immutable fee, earliest block/time and rule version. Any pre-execution cancellation must be visible and restart the full delay. No activation administrator, delay, date or cancellation right is approved.
+- **Monotonicity.** Model `withheld → scheduled → open`. Opening applies to every active suffix and future suffix under the same rule. No relocking, reassignment, editing of rates, private allocations, exceptions for governance, hidden mint or privileged first transactions. Configure positive future prices immutably before deploying a design with an opening mechanism. If the owner cannot commit to those prices, defer this mechanism. Do not let a supposedly replaceable registrar add short names.
+- **Commitment clock.** An opaque digest cannot reveal its length at commit. At reveal recompute the canonical class, bind the activation generation and enforce a recorded commit block strictly **after** the actual opening block. A predictable generation alone cannot exclude early commitments. Check that the length is open at mint, enforce the ordinary minimum age and maximum age, exact payment, cap, mode, sender and owner, and reject pre-opening and opening-block commits. Allow clean recommitment with a fresh secret. Apply the same rules to privileged accounts. An event or scheduled time alone does not grant registration rights.
+- **Fair access.** Publish the policy and test vectors before opening. Timelocks allow observation but cannot neutralize block ordering, congestion, censorship, multiple wallets or automation. No allocation is guaranteed until successful reveal. Signer loss can keep a class unavailable. A malicious quorum could pick a bad time but must have no way to waive the public waiting period, set an owner, reduce fees, or edit previously registered assets.
+
+## Future local acceptance tests
+
+Check lengths 0, 1, 2, 3 and the upper boundary. Test both class orders, simultaneous release, canceled and replaced schedules, premature and repeated execution, caller permissions, opening-block commitments, reorg replay, expired quotes, failed reveal retry, competing public reveals, new extensions after activation and every alternate mint route. Check owner, record, payment and metadata invariants across release. Compare extra slots, cold reads and deployment size. [Stage sequence](LOCAL_SOLIDITY_PLAN.md) · [Pricing](PRICING_MODEL_COMPARISON.md)
