@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>My domains | YourDomain</title>
+  <!-- THEME BOOTSTRAP START -->
+  <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
+  <!-- THEME BOOTSTRAP END -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body>
+  <!-- SITE NAVIGATION START -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner page-width">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
+      <div id="header-actions"></div>
+    </div>
+    <nav class="primary-nav page-width" aria-label="Main navigation">
+        <a href="../index.html">Discover</a>
+        <a href="../pages/dashboard.html" aria-current="page">My domains</a>
+        <a href="../pages/about.html">How it works</a>
+        <a href="../pages/checkout.html" class="cart-nav-link">Cart</a>
+    </nav>
+  </header>
+  <p id="header-wallet-status" class="page-width status" role="status"></p>
+  <!-- SITE NAVIGATION END -->
+
+  <!-- PAGE CONTENT START -->
+
+  <main id="main-content" class="page-width page-main" tabindex="-1">
+    <div class="page-heading"><h1>My domains</h1><p>Local simulation · Payments resolve to the NFT owner. Never send funds to these demo addresses.</p></div>
+    <div id="empty-dashboard" class="panel"><h2>No demo domains yet</h2><p>Complete a simulated registration to manage your first domain.</p><a class="button" href="../index.html">Find a name</a></div>
+    <div class="dashboard-layout">
+      <ul id="owned-domains" class="plain-list holdings-list" aria-label="Simulated domains"></ul>
+      <div>
+        <p id="dashboard-status" class="status dashboard-status" role="status" tabindex="-1"></p>
+        <section id="management-controls" class="panel section-stack" aria-labelledby="manage-heading" hidden>
+          <div>
+            <h2 id="manage-heading">Manage records</h2>
+            <label for="managed-domain">Domain</label>
+            <select id="managed-domain"></select>
+          </div>
+          <form id="management-form" class="record-form">
+            <label for="content-reference">Website reference · IPFS or IPNS</label>
+            <input id="content-reference" maxlength="250" autocomplete="off" spellcheck="false" placeholder="/ipfs/bafyexample">
+            <details class="comparison-record">
+              <summary>Compare the previous address record</summary>
+              <label for="receiving-address">Legacy ETH address</label>
+              <input id="receiving-address" maxlength="42" spellcheck="false" autocomplete="off" aria-describedby="address-hint">
+              <p class="field-hint" id="address-hint">For comparison only. Editing this value has no effect on payment resolution.</p>
+            </details>
+            <details id="legacy-records" hidden>
+              <summary>Legacy DNS demo record</summary>
+              <label for="legacy-record-type">Record type</label>
+              <select id="legacy-record-type"><option>TXT</option><option>A</option><option>AAAA</option><option>CNAME</option></select>
+              <label for="legacy-record-value">Record value</label>
+              <input id="legacy-record-value" maxlength="250">
+            </details>
+            <button type="submit">Save demo records</button>
+          </form>
+          <p class="field-hint">In production, record updates and transfers may require Ethereum gas.</p>
+          <details class="transfer-panel">
+            <summary>Transfer domain</summary>
+            <form id="transfer-form" class="record-form">
+              <p>This irreversible demo transfer of <strong id="transfer-domain-name"></strong> clears records and redirects payment resolution to the new owner.</p>
+              <label for="transfer-recipient">Fictional recipient label</label>
+              <input id="transfer-recipient" required maxlength="100" autocomplete="off">
+              <label for="transfer-address">New owner · demo ETH address</label>
+              <input id="transfer-address" required maxlength="42" autocomplete="off" spellcheck="false" value="0x000000000000000000000000000000000000de02">
+              <label class="checkbox-label"><input id="confirm-transfer" type="checkbox" required> I understand this ends my control of the name in this demo.</label>
+              <button class="button-secondary" type="submit">Simulate transfer</button>
+            </form>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- PAGE CONTENT END -->
+
+  <!-- SITE FOOTER START -->
+  <footer class="site-footer">
+    <div class="page-width site-footer-inner">
+      <p>Prototype v0.3.2 · Local simulation</p>
+      <nav aria-label="Footer navigation">
+        <a href="../pages/about.html#ownership-security">Security</a>
+        <a href="../pages/support.html">Documentation</a>
+        <a href="../policies/terms.html">Terms</a>
+        <a href="../policies/privacy.html">Privacy</a>
+        <a href="../policies/registration-policy.html">Registration policy</a>
+        <a href="../pages/marketplace.html">Marketplace</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- SITE FOOTER END -->
+</body>
+</html>

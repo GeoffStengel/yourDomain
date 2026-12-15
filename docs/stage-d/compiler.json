@@ -1,0 +1,349 @@
+{
+  "artifacts": {
+    "Adjustable": {
+      "creationBytes": 8729,
+      "withArgumentsBytes": 8857,
+      "runtimeBytes": 7604,
+      "creationSha256": "8bbe8344870fc774993c2459c05744e379f834faea6ae99f13be13c7d29fba4c",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "accrued",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "entered",
+          "type": "bool"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "pending",
+          "type": "mapping(address => mapping(bytes32 => struct Registrar.Pending))"
+        },
+        {
+          "slot": 3,
+          "offset": 0,
+          "name": "base",
+          "type": "uint256"
+        },
+        {
+          "slot": 4,
+          "offset": 0,
+          "name": "proposed",
+          "type": "uint256"
+        },
+        {
+          "slot": 5,
+          "offset": 0,
+          "name": "ready",
+          "type": "uint256"
+        }
+      ]
+    },
+    "DirectPayment": {
+      "creationBytes": 8150,
+      "withArgumentsBytes": 8278,
+      "runtimeBytes": 7099,
+      "creationSha256": "b70c47cd7e9263575c12ac0633e28391318809a60b58a729e674c15a1505ba35",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "accrued",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "entered",
+          "type": "bool"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "pending",
+          "type": "mapping(address => mapping(bytes32 => struct Registrar.Pending))"
+        }
+      ]
+    },
+    "HighPrice": {
+      "creationBytes": 8359,
+      "withArgumentsBytes": 8487,
+      "runtimeBytes": 7095,
+      "creationSha256": "3bbf58e4c15088e44003ac3cc35128eec07110120d01b3cdaf013237eee3002e",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "accrued",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "entered",
+          "type": "bool"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "pending",
+          "type": "mapping(address => mapping(bytes32 => struct Registrar.Pending))"
+        }
+      ]
+    },
+    "LimitedPause": {
+      "creationBytes": 8480,
+      "withArgumentsBytes": 8608,
+      "runtimeBytes": 7366,
+      "creationSha256": "d3ad9c15b1581c4d861d58649b7165f5e844987dc8a61030603f5f1612f2d0e3",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "accrued",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "entered",
+          "type": "bool"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "pending",
+          "type": "mapping(address => mapping(bytes32 => struct Registrar.Pending))"
+        },
+        {
+          "slot": 3,
+          "offset": 0,
+          "name": "until",
+          "type": "uint256"
+        }
+      ]
+    },
+    "PublicOpening": {
+      "creationBytes": 8996,
+      "withArgumentsBytes": 9124,
+      "runtimeBytes": 7698,
+      "creationSha256": "f5418e2aad51909150ba4267438fbf2e9de85e068ff995f57594d95cd51bf39f",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "accrued",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "entered",
+          "type": "bool"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "pending",
+          "type": "mapping(address => mapping(bytes32 => struct Registrar.Pending))"
+        },
+        {
+          "slot": 3,
+          "offset": 0,
+          "name": "opened",
+          "type": "mapping(uint256 => uint256)"
+        }
+      ]
+    },
+    "Reader": {
+      "creationBytes": 1060,
+      "withArgumentsBytes": 1092,
+      "runtimeBytes": 770,
+      "creationSha256": "08c22ec932c305ee76938271aa31f511396d6ace68a73b3fe257fc92a73e86b7",
+      "storage": []
+    },
+    "ReaderChoice": {
+      "creationBytes": 700,
+      "withArgumentsBytes": 700,
+      "runtimeBytes": 672,
+      "creationSha256": "6707f8577f3e6350c2418418675bf6e71688bfdf3b0e4ec4547da4af68567948",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "selected",
+          "type": "mapping(address => contract Reader)"
+        }
+      ]
+    },
+    "DemoCatalog": {
+      "creationBytes": 1774,
+      "withArgumentsBytes": 1774,
+      "runtimeBytes": 1734,
+      "creationSha256": "83e2b9f5cdc1a14ba639375d5704699acfba3ce978507403bcae12a81462244b",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "suffix",
+          "type": "mapping(uint32 => string)"
+        }
+      ]
+    },
+    "DomainRegistry": {
+      "creationBytes": 17745,
+      "withArgumentsBytes": 17841,
+      "runtimeBytes": 16143,
+      "creationSha256": "e6ac123608ed0e5651a780f979df2b21fc05e7a9ed5f94d33c80362b29e030fa",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "_name",
+          "type": "string"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "_symbol",
+          "type": "string"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "_owners",
+          "type": "mapping(uint256 => address)"
+        },
+        {
+          "slot": 3,
+          "offset": 0,
+          "name": "_balances",
+          "type": "mapping(address => uint256)"
+        },
+        {
+          "slot": 4,
+          "offset": 0,
+          "name": "_tokenApprovals",
+          "type": "mapping(uint256 => address)"
+        },
+        {
+          "slot": 5,
+          "offset": 0,
+          "name": "_operatorApprovals",
+          "type": "mapping(address => mapping(address => bool))"
+        },
+        {
+          "slot": 6,
+          "offset": 0,
+          "name": "fullName",
+          "type": "mapping(uint256 => string)"
+        },
+        {
+          "slot": 7,
+          "offset": 0,
+          "name": "epoch",
+          "type": "mapping(uint256 => uint256)"
+        },
+        {
+          "slot": 8,
+          "offset": 0,
+          "name": "records",
+          "type": "mapping(uint256 => struct DomainRegistry.Website)"
+        }
+      ]
+    },
+    "Identity": {
+      "creationBytes": 119,
+      "withArgumentsBytes": 119,
+      "runtimeBytes": 44,
+      "creationSha256": "f3b487b0ba1c5fe21c5162e3ad618e08bde63f69807217b3c805a353873fc783",
+      "storage": []
+    },
+    "LayoutFixture": {
+      "creationBytes": 1370,
+      "withArgumentsBytes": 1434,
+      "runtimeBytes": 571,
+      "creationSha256": "c0587d8a0b3ffa8ca02050574b45ec7c561102cb0a3811f9203f654bf49b06cc",
+      "storage": []
+    },
+    "LogicOne": {
+      "creationBytes": 617,
+      "withArgumentsBytes": 617,
+      "runtimeBytes": 589,
+      "creationSha256": "851c8c6ffa197fb0c0374c1637f574be79b6316f5563145371bdb344e8de62a2",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "sample",
+          "type": "address"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "counter",
+          "type": "uint256"
+        }
+      ]
+    },
+    "LogicTwo": {
+      "creationBytes": 336,
+      "withArgumentsBytes": 336,
+      "runtimeBytes": 308,
+      "creationSha256": "3acefb3dc6347d4404ff04c2328d1be4ce8cee537f4f3089b72062e222bef1d8",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "counter",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "sample",
+          "type": "address"
+        }
+      ]
+    },
+    "Registrar": {
+      "creationBytes": 8063,
+      "withArgumentsBytes": 8191,
+      "runtimeBytes": 7027,
+      "creationSha256": "cf3076868017224be928f709cefd1f7e319c7dc374937d783a84437e73702c95",
+      "storage": [
+        {
+          "slot": 0,
+          "offset": 0,
+          "name": "accrued",
+          "type": "uint256"
+        },
+        {
+          "slot": 1,
+          "offset": 0,
+          "name": "entered",
+          "type": "bool"
+        },
+        {
+          "slot": 2,
+          "offset": 0,
+          "name": "pending",
+          "type": "mapping(address => mapping(bytes32 => struct Registrar.Pending))"
+        }
+      ]
+    }
+  },
+  "bytes": {
+    "sourceArtifacts": 2202779,
+    "testArtifacts": 4773270,
+    "dependencyArtifacts": 2007353,
+    "buildInfo": 5644310,
+    "totalOutput": 14627712,
+    "cache": 30751
+  }
+}

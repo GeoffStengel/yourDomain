@@ -1,0 +1,29 @@
+# START isolated experiment
+[profile.default]
+src = "src"
+test = "test"
+libs = []
+remappings = ["@openzeppelin/contracts/=@LOCALAPPDATA@/YourDomain/v0.4.0/openzeppelin/"]
+allow_paths = ["@LOCALAPPDATA@/YourDomain/v0.4.0/openzeppelin"]
+solc = "@LOCALAPPDATA@/YourDomain/v0.4.0/bin/solc.exe"
+auto_detect_solc = false
+offline = true
+ffi = false
+dynamic_test_linking = false
+evm_version = "cancun"
+chain_id = 31337
+optimizer = false
+optimizer_runs = 200
+optimizer_details = { yul = false }
+via_ir = false
+bytecode_hash = "none"
+extra_output = ["storageLayout"]
+build_info = true
+[fuzz]
+runs = 1000
+seed = "0x5944"
+[invariant]
+runs = 256
+depth = 64
+fail_on_revert = true
+# END isolated experiment

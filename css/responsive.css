@@ -1,0 +1,27 @@
+/* === WIDE LAYOUT ENHANCEMENTS START === */
+@media (max-width: 22rem) {
+  .primary-nav a { padding-inline: .25rem; font-size: .8125rem; }
+}
+
+@media (min-width: 23rem) {
+  .wallet-action-suffix { display: inline; }
+}
+
+@media (min-width: 25rem) {
+  .search-field { grid-template-columns: minmax(0, 1fr) minmax(8.75rem, auto) auto; }
+  .search-field input { grid-column: auto; }
+}
+
+@media (min-width: 44rem) {
+  :root { --gutter: 1.5rem; }
+  .primary-nav a { padding-inline: .65rem; }
+  .site-footer-inner { align-items: center; flex-direction: row; gap: .65rem; }
+  h1 { font-size: 2rem; }
+  .extension-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extension-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .price-examples, .benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .checkout-layout, .dashboard-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editorial-grid, .plain-list.card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .artwork-section { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 1rem; }
+}
+/* === WIDE LAYOUT ENHANCEMENTS END === */

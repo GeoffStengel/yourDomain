@@ -1,0 +1,371 @@
+{
+  "chc": {
+    "induction": {
+      "checks": {
+        "content_reset": "CHC: Assertion violation check is safe!",
+        "payment_reset": "CHC: Assertion violation might happen here.",
+        "stamp_bound": "CHC: Assertion violation check is safe!"
+      },
+      "queries": {
+        "0x0dbcd7b9ba52c4b73ed074b3b9146653269b4147d6ff17a94d451b9e4373bde4": "sat",
+        "0x75459c7040d37313f70f6e313ab5341a96191f4161bf8b6270d4ebaf973c9286": "unknown\n(:reason-unknown \"timeout\")",
+        "0xe25c3b7506eac1c062a73d27fa7db80611dbcd862c58a02b116eb533e37e4d3e": "sat"
+      },
+      "sourceSha256": "c5afe6a220ccb76395b4a9542fe2c535f9d36bbe8aa4c445cbf8d1099dc238ce"
+    },
+    "lengths": {
+      "checks": {
+        "content_reset": "CHC: Assertion violation might happen here.",
+        "payment_reset": "CHC: Assertion violation might happen here."
+      },
+      "queries": {
+        "0x3966847ec027cb8ac200d9b7e86a9828b4685b44fb815278a258c269daf67626": "unknown\n(:reason-unknown \"timeout\")",
+        "0xcba0201d01fa3e74b37da6adefc09b7cdee4b907bc07385a707259da72489658": "unknown\n(:reason-unknown \"timeout\")"
+      },
+      "sourceSha256": "680fd4d8823635d0b78de0b0514af603346389b9f99ff3a3d24c4328ff73ebe9"
+    },
+    "original": {
+      "checks": {
+        "authorized_transfer": "CHC: Assertion violation happens here.",
+        "moved_and_cleared": "CHC: Assertion violation check is safe!",
+        "no_double_mint": "CHC: Assertion violation check is safe!",
+        "transfer_generation": "CHC: Assertion violation check is safe!"
+      },
+      "queries": {
+        "0x375eaa51e28f12010ff47ce2b178cf1db163caf1140511e5950934a2fdd40d6f": "sat",
+        "0x3ac726864dd3c56a03acbb1c5e2721437951c499048ee464f8c2584c650700c6": "unsat",
+        "0x52b4d176433658c6ad882c45fc817ee963582f33a1a911beec253c01b48d3e18": "unsat",
+        "0x9c62fe229839f31d43bd5ded40551889b500bd47f294b682933bc750aab2e8fa": "sat",
+        "0x9ccb74b6027b5c92fcbc50533b5c904d3705abf673134ccc5960ccd32b71f8a8": "sat",
+        "0x9ce9be8d0a5a94238303c09869946732659ef275a30fce2e43732c60972a268d": "sat",
+        "0xa2a01652989bd8bbfd5f094ea408b7f13ed53aff4d207b211182c22cfdd169a4": "sat",
+        "0xe20ecceec79e84ef445245aaa20415c156b11b304f1eacd4d7a592bb115b9d98": "sat"
+      },
+      "sourceSha256": "d3b31db488b7819456a6fe2f58ff5ac34ede242e1687dd339632097d77e08c98"
+    },
+    "ownership": {
+      "checks": {
+        "authorized_transfer": "CHC: Assertion violation check is safe!",
+        "moved_and_cleared": "CHC: Assertion violation check is safe!",
+        "no_double_mint": "CHC: Assertion violation check is safe!",
+        "transfer_generation": "CHC: Assertion violation check is safe!"
+      },
+      "queries": {
+        "0x40f3018a109da76038b7b68fdf4e828dfca04d870e76363a2ae12acd762fa848": "sat",
+        "0x5419f931343bae4eed8ff2756dba59ece28dc209b2723b1d053e24e69c7ce611": "sat",
+        "0xd74b9b4a40392bf389f15939e4206710b1124e088f14b0264869ca81c04e084c": "sat",
+        "0xdbbb17d7f167eda1e21a3e9ae2fe4f30abaae336ad31f480f7b243d71174332f": "sat"
+      },
+      "sourceSha256": "dc03f184f408f0354f2f91987645417160b6fa48d6695bec5f65d49b7900da46"
+    },
+    "reading": {
+      "checks": {
+        "content_reset": "CHC: Assertion violation check is safe!",
+        "payment_reset": "CHC: Assertion violation check is safe!"
+      },
+      "queries": {
+        "0x4c728135518c341af42108b5b7013a0a0f6fd551671ed977e19145f2a45b4401": "sat",
+        "0xfa9474233fdc16b85206a30e984d71b0c7fb0983573c9ee624423d0bae25c5da": "sat"
+      },
+      "sourceSha256": "d418072158378e60ccb9024708204c0fbb97c1865a30d7417b30bd1bcb6982ae"
+    },
+    "records": {
+      "checks": {
+        "content_reset": "CHC: Assertion violation might happen here.",
+        "payment_reset": "CHC: Assertion violation might happen here."
+      },
+      "queries": {
+        "0x2da3fc0cbc05d351894e6fa1b8a91d72c6508e5d99f75d06d67b8eb65a681b3a": "unknown\n(:reason-unknown \"timeout\")",
+        "0x8341feea64b16e20ed5c05fd92470041aa67a5400b09732dcf776136894d0425": "unknown\n(:reason-unknown \"timeout\")"
+      },
+      "sourceSha256": "0337cfe0e9e9be523d3cf11b2ac42a08ca683b7e8ca288243042f30e851fae59"
+    },
+    "stamps": {
+      "checks": {
+        "both_strictly_older": "CHC: Assertion violation check is safe!"
+      },
+      "queries": {
+        "0x64071dc921b13e25d3b212ca76102f09ec34a307624c9b382b9434c910b1af65": "sat"
+      },
+      "sourceSha256": "98d2544f8633ba81ac8086d8602fe53a60bbc140c33a9f9ae4176e455a45d5a2"
+    }
+  },
+  "composition": {
+    "mutation": {
+      "answers": {
+        "content_reset": "sat",
+        "payment_reset": "sat",
+        "transfer_generation": "sat"
+      },
+      "sha256": "da98eaa1fd37d6ea7164cac45b99748a52fc085f8b8d0577f1576ff59f9e344e"
+    },
+    "unpatched": {
+      "answers": {
+        "previous_assertion": "sat",
+        "zero_approval": "sat",
+        "zero_from": "sat"
+      },
+      "sha256": "69dc38d3386558382cb9dc7a4efc15fba21ea2e06dbca55137340dd4635ba87d"
+    },
+    "violations": {
+      "answers": {
+        "approval_authority": "unsat",
+        "authorized_transfer": "unsat",
+        "base": "unsat",
+        "content_frame": "unsat",
+        "content_reset": "unsat",
+        "invariant_preserved": "unsat",
+        "moved_and_cleared": "unsat",
+        "no_double_mint": "unsat",
+        "other_id_frame": "unsat",
+        "payment_frame": "unsat",
+        "payment_reset": "unsat",
+        "transfer_generation": "unsat"
+      },
+      "sha256": "d104bd404258488cca5c0d8dbaea383ca6568274af1ae701a5a4339ddbe95639"
+    },
+    "witnesses": {
+      "answers": {
+        "approval": "sat",
+        "both_live": "sat",
+        "boundary": "sat",
+        "content": "sat",
+        "mint": "sat",
+        "operator_only": "sat",
+        "owner_self": "sat",
+        "payment": "sat",
+        "single_only": "sat"
+      },
+      "sha256": "183b1de6f6eb12e78d1c2b9ec6ad7f1797d5e6f54f83288f5ee73c8fb19048bc"
+    }
+  },
+  "integrated": {
+    "contracts": {
+      "DemoCatalog": {
+        "init": 2375,
+        "initTemplateSha256": "c1ab1fca1f5d3f30d78b298ae8027d428ef32fa710fe12e1619b1f549821e33d",
+        "methods": 4,
+        "runtime": 2197,
+        "runtimeTemplateSha256": "cedf59254abe11bf78a7f02a61fd25b1bca019c328e7c8550af3567124cdca8f"
+      },
+      "DomainRegistry": {
+        "init": 21195,
+        "initTemplateSha256": "78bb82368934c91d7918729b5fefae8a5ebc64c9517c1d8087868348d0a5629d",
+        "methods": 25,
+        "runtime": 17640,
+        "runtimeTemplateSha256": "7bf9bef40a4050fe4d17e61b561b256437df93e2213d373a5dc075a3d3a22376"
+      },
+      "Registrar": {
+        "init": 30836,
+        "initTemplateSha256": "d8c403730fb96056aae5916eb2f5d8b9d06051377b26bb1027ac32101a084cbb",
+        "methods": 15,
+        "runtime": 8782,
+        "runtimeTemplateSha256": "6ebe927a7d92202c56fc6ef64a08bbb37c7423505a86b88c64bd593e96f3bacc"
+      }
+    },
+    "fuzzInputs": 8000,
+    "gasChanges": {
+      "0 reveal": 68,
+      "0 total": 68,
+      "0 transfer": 68,
+      "100 reveal": 68,
+      "100 total": 68,
+      "100 transfer": 68,
+      "1000 reveal": 68,
+      "1000 total": 68,
+      "1000 transfer": 68,
+      "creation": 14982,
+      "discount reveal": 68,
+      "discount total": 68,
+      "first reveal": 68,
+      "first total": 68,
+      "more reveal": 68,
+      "repeat reveal": 68,
+      "repeat total": 68,
+      "stack creation": 14982,
+      "transfer back": 68,
+      "transfer empty": 68,
+      "transfer existing holder": 68,
+      "transfer populated": 68,
+      "transfer retaining name": 68
+    },
+    "invariantCalls": 32768,
+    "refunds": {
+      "0 reveal": 4800,
+      "0 transfer": 4800,
+      "100 reveal": 4800,
+      "1000 reveal": 4800,
+      "cleanup": 4800,
+      "content clear": 9940,
+      "discount reveal": 4800,
+      "first reveal": 4800,
+      "more reveal": 4800,
+      "repeat reveal": 4800,
+      "transfer back": 4800,
+      "transfer empty": 4800,
+      "transfer existing holder": 4800,
+      "transfer populated": 4800
+    },
+    "seed": "0x0560",
+    "selectorsAndLayoutMatch": true,
+    "sourceSha256": {
+      "DomainRegistry.sol": "cf803524a07a4bb07f6f01a92b6bd3ff82aa5b08ff32be57e7de7e0b6530bee7",
+      "Records.sol": "f7514f1b1b2f172bc9f680e13cc923079411012022840bfc7414c86d26e17162",
+      "Registrar.sol": "1b84f74ba8b3ad13b000d3df3aeea46d173cc49092841e53983512d11dab3ea4"
+    },
+    "tests": [
+      "invariantCurrentOwnerRecordsOnly",
+      "invariantOwnershipRecordsAndLedger",
+      "testAbandonedCommitments",
+      "testAbsentTokenNoRepricingOrStandardDependency",
+      "testAllOpenLengthsAndExtensions",
+      "testBase64PartialWordPadding",
+      "testBindingAndCopy",
+      "testCallbackRollbackAndOnward",
+      "testCanonicalAndCatalog",
+      "testCompetingReveals",
+      "testDeploymentGuardsAndPolicy",
+      "testDiscountFailureRetryAndRepeat",
+      "testDiscountedResaleAndCustodyDuringOutage",
+      "testDistinctSameHeightReverseOrder",
+      "testEarlierCommitWinsIfFirstReveal",
+      "testEveryUnsupportedLengthThroughTwoWordsKeepsPriorState",
+      "testExistingOperatorOfRecipientCanBePreviousOwner",
+      "testExpiredCopiedKeyCannotAffectLiveOwnershipOrEitherRecord",
+      "testExpiredRecommit",
+      "testFirstEligibleBlockCompetition",
+      "testFiveYears",
+      "testForeignRegistrarAndDeadline",
+      "testForwardThenRejectAndRetryWithLiveNestedCommit",
+      "testFreshCallbackStateSurvivesButCannotReviveTheSibling",
+      "testFuzzAlphabet",
+      "testFuzzBadHeader",
+      "testFuzzCapAndPayment",
+      "testFuzzCleanupRace",
+      "testFuzzFeeAndIdentity",
+      "testFuzzNoRevival",
+      "testFuzzRecordAndMetadataIsolation",
+      "testFuzzThreshold",
+      "testHundred",
+      "testHundredExtensions",
+      "testIndependentSalePrice",
+      "testInheritedInterfaces",
+      "testLaterCommitWinsIfFirstReveal",
+      "testLayoutAndInitialization",
+      "testLegacyTextIsRejected",
+      "testMintCallbackInvalidatesBothRecordsBeforeReceiptAndUnlocks",
+      "testNeverRegisterWithheldOrUnknown",
+      "testNoFallbackAndNoPrivilegedWriter",
+      "testNoStandardTokenRead",
+      "testOneExtension",
+      "testOneYear",
+      "testOnlyCanonicalWireForms",
+      "testOnlyExpiredKeyCleared",
+      "testPayerThresholdGiftAndNoContinuedOwnership",
+      "testPaymentRaceCustodyAndMultisig",
+      "testPinnedRuntimeEligibilityAtReveal",
+      "testPreActivationDigestRejected",
+      "testPriorOperatorScopeOnRoundTripAndSelfTransfer",
+      "testPublicOpeningAndSameBlockRejected",
+      "testRates",
+      "testReadersAndDuplicateMigrationRisk",
+      "testRecordsAndArt",
+      "testRegistrationRecipientCanDifferFromFinalOwner",
+      "testSafeWithDataAndNestedTransferClearsIntermediateState",
+      "testSameLabelApprovalAndEpochIsolation",
+      "testScaleHundred",
+      "testScaleOne",
+      "testScaleThousand",
+      "testStalePaymentAndUnrecoverableReceiver",
+      "testStandardRevealAfterEveryMalformedTokenMode",
+      "testStoredCommitDeadlineInclusiveAndExpiryExclusive",
+      "testTenExtensions",
+      "testTenYears",
+      "testThousand",
+      "testThousandExtensions",
+      "testThousandMaximumRecord",
+      "testThresholdOnlyAtReveal",
+      "testTransferAndReacquisition",
+      "testTransferCallback",
+      "testTreasuryIsolation",
+      "testTwentyFiveYears",
+      "testZero",
+      "testZeroCallerCannotCreateTransferAuthority",
+      "testZeroCallerCannotTransferAnUnissuedId",
+      "testZeroCallerCannotTransferWhenAnotherAccountIsApproved",
+      "testZeroCallerCannotTransferWithoutAnyApproval"
+    ],
+    "values": {
+      "0 commit": 46954,
+      "0 content": 14711,
+      "0 identify": 11622,
+      "0 missing owner": 2928,
+      "0 payment": 9735,
+      "0 resolve": 14171,
+      "0 reveal": 188759,
+      "0 total": 235713,
+      "0 transfer": 61062,
+      "100 commit": 46942,
+      "100 content": 14711,
+      "100 identify": 11622,
+      "100 missing owner": 2928,
+      "100 payment": 9735,
+      "100 resolve": 14171,
+      "100 reveal": 154559,
+      "100 total": 201501,
+      "100 transfer": 65862,
+      "1000 commit": 46954,
+      "1000 content": 14711,
+      "1000 identify": 11622,
+      "1000 missing owner": 2928,
+      "1000 payment": 9735,
+      "1000 resolve": 14171,
+      "1000 reveal": 154559,
+      "1000 total": 201513,
+      "1000 transfer": 65862,
+      "IPNS initial": 121795,
+      "IPNS read": 14711,
+      "abandon": 46594,
+      "activate": 69550,
+      "both content first": 194973,
+      "both payment first": 194973,
+      "cleanup": 25166,
+      "content after payment": 121072,
+      "content after sale": 49884,
+      "content clear": 39761,
+      "content initial": 121072,
+      "content read": 14711,
+      "content replace": 47084,
+      "creation": 6357131,
+      "discount commit": 46954,
+      "discount reveal": 197555,
+      "discount total": 244509,
+      "epoch increment component": 5230,
+      "first commit": 46954,
+      "first reveal": 188759,
+      "first total": 235713,
+      "layer creation": 0,
+      "metadata": 74392,
+      "more commit": 46954,
+      "more reveal": 154559,
+      "occupied record words": 6,
+      "owner": 3005,
+      "payment after content": 73901,
+      "payment after sale": 39713,
+      "payment empty": 7603,
+      "payment initial": 73901,
+      "payment read": 9735,
+      "payment replace": 36901,
+      "repeat commit": 46954,
+      "repeat reveal": 154559,
+      "repeat total": 201513,
+      "resolve": 14171,
+      "stack creation": 6357131,
+      "transfer back": 61062,
+      "transfer empty": 61062,
+      "transfer existing holder": 43974,
+      "transfer populated": 61062,
+      "transfer retaining name": 65862
+    }
+  }
+}

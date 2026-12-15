@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Find a name | YourDomain</title>
+  <!-- THEME BOOTSTRAP START -->
+  <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
+  <!-- THEME BOOTSTRAP END -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body>
+  <!-- SITE NAVIGATION START -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner page-width">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
+      <div id="header-actions"></div>
+    </div>
+    <nav class="primary-nav page-width" aria-label="Main navigation">
+        <a href="../pages/domains.html" aria-current="page">Discover</a>
+        <a href="../pages/dashboard.html">My domains</a>
+        <a href="../pages/about.html">How it works</a>
+        <a href="../pages/checkout.html" class="cart-nav-link">Cart</a>
+    </nav>
+  </header>
+  <p id="header-wallet-status" class="page-width status" role="status"></p>
+  <!-- SITE NAVIGATION END -->
+
+  <!-- PAGE CONTENT START -->
+
+  <main id="main-content" class="page-width page-main section-stack" tabindex="-1">
+    <section class="search-panel panel" aria-labelledby="search-heading">
+      <h1 id="search-heading">Find a domain</h1>
+      <p>Search reserved demo extensions and view local domain records.</p>
+      <form id="domain-search-form" class="domain-search-form" data-checkout-url="./checkout.html">
+        <div class="search-field">
+          <input id="domain-label" aria-label="Search for a name" name="label" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Domain name" aria-describedby="search-hint search-status">
+          <select id="domain-extension" aria-label="Extension"><option value="">All extensions</option></select>
+          <button type="submit" aria-label="Search domains">Search</button>
+        </div>
+        <p class="field-hint" id="search-hint">Enter a name without its extension.</p>
+        <p id="search-status" class="status" role="status"></p>
+      </form>
+      <noscript><p>Enable JavaScript to search the demo catalog.</p></noscript>
+    </section>
+    <section class="panel results-panel" id="search-results-section" aria-labelledby="search-results-heading" hidden>
+      <div class="section-heading"><h2 id="search-results-heading">Demo results</h2><a class="button button-secondary" id="review-cart-link" href="./checkout.html">Review cart</a></div>
+      <ul class="plain-list" id="search-results"></ul>
+      <p id="search-cart-status" class="status" role="status"></p>
+    </section>
+    <section class="extension-catalog" id="extensions" aria-labelledby="pricing-heading">
+      <div class="section-heading"><h2 id="pricing-heading">Demo extensions</h2></div>
+      <ul id="extension-pricing" class="plain-list extension-grid"></ul>
+      <p class="field-hint">The same name-length price applies to every extension.</p>
+    </section>
+  </main>
+  <!-- PAGE CONTENT END -->
+
+  <!-- SITE FOOTER START -->
+  <footer class="site-footer">
+    <div class="page-width site-footer-inner">
+      <p>Prototype v0.3.2 · Local simulation</p>
+      <nav aria-label="Footer navigation">
+        <a href="../pages/about.html#ownership-security">Security</a>
+        <a href="../pages/support.html">Documentation</a>
+        <a href="../policies/terms.html">Terms</a>
+        <a href="../policies/privacy.html">Privacy</a>
+        <a href="../policies/registration-policy.html">Registration policy</a>
+        <a href="../pages/marketplace.html">Marketplace</a>
+      </nav>
+    </div>
+  </footer>
+  <!-- SITE FOOTER END -->
+</body>
+</html>

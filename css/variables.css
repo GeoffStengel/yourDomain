@@ -1,0 +1,24 @@
+/* === DESIGN TOKENS START === */
+:root {
+  color-scheme: dark;
+  --paper: #101820;
+  --surface: #1c2933;
+  --ink: #f2f5f6;
+  --muted: #b1c1cb;
+  --line: #354650;
+  --button-ink: #101820;
+  --accent: #6dd9be;
+  --highlight: #203d40;
+  --control-line: #718897;
+  --error: #ffaaa5;
+  --warning: #ebc48f;
+  --page-width: 66rem;
+  --gutter: .875rem;
+  --radius: .625rem;
+  --touch-size: 2.75rem;
+}
+:root[data-theme="fuchsia"] {
+  --accent: #e879f9;
+  --highlight: #33243e;
+}
+/* === DESIGN TOKENS END === */

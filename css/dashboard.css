@@ -1,0 +1,71 @@
+/* === CHECKOUT START === */
+.order-summary button, #view-demo-domains { margin-top: .65rem; }
+#wallet:target { border-color: var(--accent); }
+.wallet-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .7rem; margin-top: .4rem; }
+#demo-discount-controls { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+#wallet label { margin-top: .45rem; }
+.discount-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.discount-actions select { flex: 1 1 9rem; min-width: min(100%, 9rem); }
+.fees { margin-top: .65rem; }
+.fees > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .65rem;
+  padding-block: .45rem;
+  border-top: 1px solid var(--line);
+}
+.fees dd { text-align: end; font-weight: 680; font-variant-numeric: tabular-nums; }
+.fees-total { font-weight: 700; }
+/* === CHECKOUT END === */
+
+/* === DOMAIN MANAGEMENT START === */
+#empty-dashboard p { margin-block: .4rem .65rem; }
+.holdings-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.holdings-list:empty, .dashboard-layout:has(.holdings-list:empty):has(.dashboard-status:empty) { display: none; }
+.holding-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem .5rem;
+  padding: .55rem .7rem;
+  border-bottom: 1px solid var(--line);
+}
+.holding-row:last-child { border-bottom: 0; }
+.holding-row p { font-size: .875rem; overflow-wrap: anywhere; }
+.holding-details { grid-column: 1 / -1; }
+.payment-summary, .copy-actions { grid-column: 1 / -1; }
+.payment-summary { border-top: 1px solid var(--line); padding-block: .5rem .2rem; }
+.payment-summary .payment-address { color: var(--accent); user-select: all; }
+.copy-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.comparison-record { margin-top: .65rem; }
+.holding-details[open] { padding-bottom: .6rem; }
+.holding-artwork { width: min(100%, 13rem); border-radius: .45rem; margin-top: .6rem; }
+.record-summary dt { font-weight: 680; font-size: .875rem; }
+.record-summary dd { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.record-summary dd + dt { margin-top: .35rem; }
+.dashboard-status:not(:empty) { margin-block: 0 .5rem; }
+#management-controls label { margin-top: .6rem; }
+#management-controls > .field-hint { margin-top: 0; }
+.record-form label:first-child { margin-top: 0; }
+.record-form button, #legacy-records { margin-top: .65rem; }
+#legacy-records[open], .transfer-panel[open] { padding-bottom: .65rem; }
+.transfer-panel summary { color: var(--warning); }
+#transfer-domain-name { overflow-wrap: anywhere; }
+.checkbox-label {
+  display: flex;
+  align-items: start;
+  gap: .5rem;
+  min-height: var(--touch-size);
+  padding-block: .3rem;
+  cursor: pointer;
+}
+.checkbox-label input {
+  flex: 0 0 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  margin: .125rem 0 0;
+  accent-color: var(--accent);
+}
+/* === DOMAIN MANAGEMENT END === */
