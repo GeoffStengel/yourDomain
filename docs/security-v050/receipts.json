@@ -1,0 +1,490 @@
+{
+  "rows": [
+    {
+      "case": "deploy Registrar",
+      "gas": 5976706,
+      "valueWei": 0,
+      "tx": "0xe30babf83a9a5c402224e5efe93c9b7ab9ca8491352c17782e87e6086919d513"
+    },
+    {
+      "case": "DemoCatalog.add",
+      "gas": 69550,
+      "valueWei": 0,
+      "tx": "0xd060a53db90abcd11f0a1239cc0ce2552f1ab6178ce3681002e12004b81035a3"
+    },
+    {
+      "case": "DemoCatalog.add",
+      "gas": 69590,
+      "valueWei": 0,
+      "tx": "0x81f3fe233cc8265ad6817c31c2ff3c61e6bc08684ff22d89b90789f6629a7aa8"
+    },
+    {
+      "case": "MockMoop.set",
+      "gas": 44452,
+      "valueWei": 0,
+      "tx": "0x6cd415d796b0fabb6428cbc4dd094a35cff37772d9a5b5865e851abc056c4b34"
+    },
+    {
+      "case": "discount 8 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x62c603087783146627c5e759b4185151e7714890a759bf8b1ba67c9c507ecd04"
+    },
+    {
+      "case": "discount 8 reveal",
+      "gas": 199601,
+      "valueWei": 9000000000000000,
+      "tx": "0xdf1cd4416ebbee466f633a60dfc67a8399645881dac94d2c3577c492d7635a6d"
+    },
+    {
+      "case": "standard 8 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x8b1f6a6a44f4ff222d7b6543adb6d743399820d60b582188619e420e05040b84"
+    },
+    {
+      "case": "standard 8 reveal",
+      "gas": 190793,
+      "valueWei": 10000000000000000,
+      "tx": "0xad5b7ac40f77fa262a477834ed6076b9610f42ee8e2b74236b96d7268e021191"
+    },
+    {
+      "case": "discount 8 repeat commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x99b87a74f2dd5c29e10e63ea61c810154be8e020796a6e64bacaf60d5bbb3308"
+    },
+    {
+      "case": "discount 8 repeat reveal",
+      "gas": 165401,
+      "valueWei": 9000000000000000,
+      "tx": "0x2ccf1b0eee5c4d62dd89d8242c3b694d54c5afce616c3678282ae7ab0fb882af"
+    },
+    {
+      "case": "standard 8 repeat commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xa9373b68b27d38f50936f6c1f23a7c5e58ef8c54b68b0ab26e0ab4774461e815"
+    },
+    {
+      "case": "standard 8 repeat reveal",
+      "gas": 156593,
+      "valueWei": 10000000000000000,
+      "tx": "0x013d39fabf36ab6511de7ec097060598d68d54e43450fc8d5c1f1dddf13a3c9a"
+    },
+    {
+      "case": "discount 3 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0xcdaa6d374da8d191dee64bbdc42d8734bd6d6af25603a3d955bf0ba3130e1339"
+    },
+    {
+      "case": "discount 3 reveal",
+      "gas": 160879,
+      "valueWei": 450000000000000000,
+      "tx": "0xbae49ea80a0752fcfef0a648bacd8faee898d520cfd0e7a12b7ba87d2ddd6abb"
+    },
+    {
+      "case": "standard 3 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x6847c58047f4d7a6909b6119eb5ef44f7ed1f4d0399deba32a5d321c08ac4142"
+    },
+    {
+      "case": "standard 3 reveal",
+      "gas": 152083,
+      "valueWei": 500000000000000000,
+      "tx": "0xc80f9bf51ccf6e5701f772a4ac96ab6a1ea6e452248ce6214afe755212657d5b"
+    },
+    {
+      "case": "discount 4 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xe4644dc90a286afb9509d5faf1933fe3239c679216fa4a2550528d8c4fce25bc"
+    },
+    {
+      "case": "discount 4 reveal",
+      "gas": 162558,
+      "valueWei": 180000000000000000,
+      "tx": "0xecedc79819abce22435461f159c3c12572194b7820f5b91317d901efb84d0654"
+    },
+    {
+      "case": "standard 4 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xdc49ae6106724bce783a7756d09fc4781c00ffdcc4ec106f4d1572db4c5dcd32"
+    },
+    {
+      "case": "standard 4 reveal",
+      "gas": 153762,
+      "valueWei": 200000000000000000,
+      "tx": "0xc1ddd3e6ff2e4bc7122636004209691b1a3375bfb00a0b8c80070bdb286c65af"
+    },
+    {
+      "case": "discount 5 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0x697739fe951af5203d87899de3331e04c40d3634c7cad26b1129517e1363b137"
+    },
+    {
+      "case": "discount 5 reveal",
+      "gas": 163277,
+      "valueWei": 67500000000000000,
+      "tx": "0xa159a1545211a2b469d8244dc6acdde404c4683755395941303d0f02bdfe789d"
+    },
+    {
+      "case": "standard 5 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0x42cd61588042049bcca5191ce1274b731fa846416e96b6b3989d3b1035280df0"
+    },
+    {
+      "case": "standard 5 reveal",
+      "gas": 154493,
+      "valueWei": 75000000000000000,
+      "tx": "0x69074589303aa95f487f37447abf2059763a53fa30dc8bc6ec917cc72596bcac"
+    },
+    {
+      "case": "discount 6 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xd0a6bcb3508e64b83df18251d82aacf14543991ff0be91f7cb8b970644483019"
+    },
+    {
+      "case": "discount 6 reveal",
+      "gas": 163984,
+      "valueWei": 36000000000000000,
+      "tx": "0x4bb7f8599994077cf845e09ed5b7ce71fcd3b86c9fec7d69abb72b9126002131"
+    },
+    {
+      "case": "standard 6 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0x13ad52aea90874cfffc6333c663021683888f9d9fd210061d017ad8d51dc5bc2"
+    },
+    {
+      "case": "standard 6 reveal",
+      "gas": 155188,
+      "valueWei": 40000000000000000,
+      "tx": "0x7a753acf71b995b16da7084af1b97571fbb308647df1d0d6ad2586d9eca90a19"
+    },
+    {
+      "case": "discount 7 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0x87f804d9953cdeb60224407d754b8b4626692cf84e38b099f03630ab480fab1c"
+    },
+    {
+      "case": "discount 7 reveal",
+      "gas": 164703,
+      "valueWei": 18000000000000000,
+      "tx": "0x79bf3467e10fd49642660e74dfc306b32f0d9980e9c57ad10d5935084ab92212"
+    },
+    {
+      "case": "standard 7 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x823857a73acb8e25f88fd8f804dbca828dd1122e4a4213425e3a70855d40d6d8"
+    },
+    {
+      "case": "standard 7 reveal",
+      "gas": 155907,
+      "valueWei": 20000000000000000,
+      "tx": "0xca62bcaa91f889f595b077f4dde63f2bcdc2b23848732e3efe0cab167d21ee12"
+    },
+    {
+      "case": "discount 9 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x56eab7a39d5cd08732742d94ed7747dac208df381154a93858ca77593b98feb9"
+    },
+    {
+      "case": "discount 9 reveal",
+      "gas": 166097,
+      "valueWei": 9000000000000000,
+      "tx": "0x5755de253cc873143658b4198c2e91d92f0d783389e814a9a20c160d7ef166ec"
+    },
+    {
+      "case": "standard 9 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x4dd58109904d0d4b9c0684d746aa8b2f272f23bd4a933bbcb48787d3279a8388"
+    },
+    {
+      "case": "standard 9 reveal",
+      "gas": 157289,
+      "valueWei": 10000000000000000,
+      "tx": "0xa006ea58eceb6f5d30fdeed5d5d6bba82eb4d1aaf75bcbb2a65be7a46736b952"
+    },
+    {
+      "case": "discount 10 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xce1422e0bac5b0a6b6afd7444b34eeb7328053cd744d9aabe2fbfd6349febe48"
+    },
+    {
+      "case": "discount 10 reveal",
+      "gas": 166793,
+      "valueWei": 9000000000000000,
+      "tx": "0x5663d3cbdc10946942b32dd67e670138204f4ca6d285ff475fdbc372ac494f5a"
+    },
+    {
+      "case": "standard 10 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x2b2409f44d4ccb5d1f2cd3246fbd729a728f1a599982e2bebbf9afcc52595f0b"
+    },
+    {
+      "case": "standard 10 reveal",
+      "gas": 157985,
+      "valueWei": 10000000000000000,
+      "tx": "0x23122ac303c146e60ccd7f72e4f283e19a4b963a79868b1a521133432fb0778e"
+    },
+    {
+      "case": "discount 11 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x63ff888895dd9023a6b32f88e045ec2fc867d174a1e295504401ee08e2db7163"
+    },
+    {
+      "case": "discount 11 reveal",
+      "gas": 167489,
+      "valueWei": 9000000000000000,
+      "tx": "0x3a01e70e6f2dad7ca0394616dc43895b766ec12c1432717f673e5bec26deeaea"
+    },
+    {
+      "case": "standard 11 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0x3f9f6457a3d472b348f3450edc9aaaa760b7665fab8790d9b8dbc3908343d312"
+    },
+    {
+      "case": "standard 11 reveal",
+      "gas": 158681,
+      "valueWei": 10000000000000000,
+      "tx": "0x2ebeed73d53affb96349ee46fd850f0c600a9e8a0e50902ac4713a136aeae898"
+    },
+    {
+      "case": "discount 12 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x1a097343db0a9c83a9a4de649b1523ed3b1607b09706f14108e86fa112857e9e"
+    },
+    {
+      "case": "discount 12 reveal",
+      "gas": 168185,
+      "valueWei": 9000000000000000,
+      "tx": "0x0fe0175b16fa334cd1e7f9f0922713e49bec5d9f250fde11560a3390e37da46d"
+    },
+    {
+      "case": "standard 12 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xb27b168b57f755e52e375a60df99b67753636f6f5bbb19f71a1d3935d81990e1"
+    },
+    {
+      "case": "standard 12 reveal",
+      "gas": 159377,
+      "valueWei": 10000000000000000,
+      "tx": "0xd553da72d2f386245cec9b647cac18272c1f92ea060166c1ce760f343e0b7e1a"
+    },
+    {
+      "case": "discount 14 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0xa94f9377f57c78c208008582daf54a377f2aed5dac15f3112e854f63a18d5664"
+    },
+    {
+      "case": "discount 14 reveal",
+      "gas": 169577,
+      "valueWei": 9000000000000000,
+      "tx": "0x17f1464e2e41371e9159aa25a98634890f0282bb6c0f6d708b35dad302e2527d"
+    },
+    {
+      "case": "standard 14 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0xdc672193306cba3ef29c58b0d60e72ba8af472246ac6f39608c7cc539ddc821f"
+    },
+    {
+      "case": "standard 14 reveal",
+      "gas": 160769,
+      "valueWei": 10000000000000000,
+      "tx": "0xf6fa95a1dc9688147f8d7df6fc54e5f3e7cff6825c7d7959c32e7a1a05a41f08"
+    },
+    {
+      "case": "discount 15 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0x03daf65eece5e0ac91b3d07bb4d87e74da6e1281516b36134f1be14793b094d8"
+    },
+    {
+      "case": "discount 15 reveal",
+      "gas": 170273,
+      "valueWei": 9000000000000000,
+      "tx": "0xa4001d20f4fb141467f8692800073ddc31586735656c2f7beabed8b44bcfb766"
+    },
+    {
+      "case": "standard 15 commit",
+      "gas": 46794,
+      "valueWei": 0,
+      "tx": "0xc91f85236974189f22265fb37cdaf430f14d7572fbc85d255016df880976e774"
+    },
+    {
+      "case": "standard 15 reveal",
+      "gas": 161465,
+      "valueWei": 10000000000000000,
+      "tx": "0xcbd36a507517a832f0f0ed2ea9ac4ffa6697b69fa137e4f09ae9f8c628aaa2b3"
+    },
+    {
+      "case": "discount 63 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x4b47260f35cea3cf334234aa7b10fbbd5da41967284d7d87626033023808719c"
+    },
+    {
+      "case": "discount 63 reveal",
+      "gas": 270468,
+      "valueWei": 9000000000000000,
+      "tx": "0x12fdf1484aa214628bd250e20b13a471161cac90d7d1ee75bb3a291f5b6cb76b"
+    },
+    {
+      "case": "standard 63 commit",
+      "gas": 46806,
+      "valueWei": 0,
+      "tx": "0x46a4bcf53537fc6af7178d87e9af62857e533747b0923c255605423ecf9efc2e"
+    },
+    {
+      "case": "standard 63 reveal",
+      "gas": 261659,
+      "valueWei": 10000000000000000,
+      "tx": "0x2cbc073ba28ce5e88f531f50cc795836cba729f493243f5566b463aaae839dc3"
+    },
+    {
+      "case": "record first",
+      "gas": 76500,
+      "valueWei": 0,
+      "tx": "0x59b845c543ef1cfbefe5c1e1a22ffcf14c891740e2dfccf6ab6a4582447de86d"
+    },
+    {
+      "case": "record replace",
+      "gas": 39719,
+      "valueWei": 0,
+      "tx": "0xffa7233377ce89d7e908729700c9caf05f7494542a720f2cc03717ad5fefc153"
+    },
+    {
+      "case": "record maximum",
+      "gas": 158552,
+      "valueWei": 0,
+      "tx": "0x4eec7ac51f22335f3a31a4e987abf0b765536cd9b830ac661dec68a07fb008dc"
+    },
+    {
+      "case": "record clear",
+      "gas": 48509,
+      "valueWei": 0,
+      "tx": "0xee63eacdc4d7fec64553941e1977fec372cd873d41ac7e7d2583acfa8730219f"
+    },
+    {
+      "case": "DomainRegistry.transferFrom",
+      "gas": 66113,
+      "valueWei": 0,
+      "tx": "0xbecfdaf44db53fb9e27db735a61d9156efed4e56b7a1f9c952cdf1f17e0e900b"
+    },
+    {
+      "case": "return transfer",
+      "gas": 44213,
+      "valueWei": 0,
+      "tx": "0x87d0cf9ee7c7de82325ab560cac753baf0ecc2e9e8ccfbd3490840266fe1441b"
+    },
+    {
+      "case": "deploy Probe",
+      "gas": 249800,
+      "valueWei": 0,
+      "tx": "0xb2b741897ab8ddb30ea49089277a1c1cf2d5f66fc4787c05e99a00486c8b5f01"
+    },
+    {
+      "case": "Probe.readTwice",
+      "gas": 32458,
+      "valueWei": 0,
+      "tx": "0xf13653cf7ffa102c81ef8007789e416d99accff67bdd436d256002de151651ae"
+    },
+    {
+      "case": "max URI transaction",
+      "gas": 115185,
+      "valueWei": 0,
+      "tx": "0x2e7254c2bcf5e7afe7caa6320d5855347efcbaacc8a9dc4ace0b8da90d301c27"
+    },
+    {
+      "case": "8 URI transaction",
+      "gas": 96204,
+      "valueWei": 0,
+      "tx": "0x0857f0e90b2d242de93fd5f70c7aa7f774b002530d1a34a863a5e4f0e99526fb"
+    },
+    {
+      "case": "Registrar.withdraw",
+      "gas": 46389,
+      "valueWei": 0,
+      "tx": "0x127d32c269244768e8f3651ef0b8d2438c1abca68339e80ce76fc4c5096db533"
+    },
+    {
+      "case": "abandoned",
+      "gas": 46446,
+      "valueWei": 0,
+      "tx": "0x73abaec3a14197fc03db4b3ca2bb882c1edefdf5e637ae8cd0e23c99112ea246"
+    },
+    {
+      "case": "expired reuse",
+      "gas": 29690,
+      "valueWei": 0,
+      "tx": "0x04aff1bb2a9071e0af344b7e03e8ed9e50a178e555c6c60643e7f80d9e867763"
+    },
+    {
+      "case": "Registrar.clearExpired",
+      "gas": 25370,
+      "valueWei": 0,
+      "tx": "0xda85a6c782b884223101e95c710ae8bd604f3cd8521c9892849e12491115a79a"
+    }
+  ],
+  "slots": [
+    [
+      "standard 8 commit",
+      1,
+      0,
+      0
+    ],
+    [
+      "standard 8 reveal",
+      5,
+      1,
+      0
+    ],
+    [
+      "standard 8 repeat commit",
+      1,
+      0,
+      0
+    ],
+    [
+      "standard 8 repeat reveal",
+      3,
+      1,
+      2
+    ],
+    [
+      "standard 63 commit",
+      1,
+      0,
+      0
+    ],
+    [
+      "standard 63 reveal",
+      6,
+      1,
+      2
+    ]
+  ],
+  "coldWarm": [
+    6234,
+    1728
+  ]
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+<!-- START LOCAL SECURITY -->
+## v0.5.0 experimental - Local security qualification
+
+- Bound registry and registrar atomically, excluded commitments through the activation block and added optional single-entry expiry cleanup.
+- Fixed MOOP alone at 10% for at least one full token. Retained the experimental ETH schedule and isolated historical variants.
+- Added [security findings, measurements and review gates](docs/security-v050/COMPLETION_REPORT.md). Public website remains v0.3.2.
+<!-- END LOCAL SECURITY -->
+
+<!-- START LOCAL PROTOCOL -->
+## v0.4.0 experimental · Local protocol
+
+- Verified the [native toolchain and local baseline](docs/stage-b/COMPLETION_REPORT.md). Website version remains v0.3.2.
+- Added an isolated [ownership and registration experiment](docs/stage-c/COMPLETION_REPORT.md) for disposable chain 31337, independent identity vectors and mock-only payment tests.
+- Recorded [qualification results](docs/stage-d/COMPLETION_REPORT.md), receipt gas and storage. Production parameters and further development await owner review.
+<!-- END LOCAL PROTOCOL -->
+
 ## v0.3.2
 
 - Refines homepage search, extension selection and pricing, with compact payment, website and ownership benefits.

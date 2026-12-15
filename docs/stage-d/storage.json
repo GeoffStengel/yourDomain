@@ -1,0 +1,44 @@
+{
+  "slots": [
+    [
+      "standard 8 commit",
+      1,
+      0,
+      0
+    ],
+    [
+      "standard 8 reveal",
+      5,
+      1,
+      0
+    ],
+    [
+      "standard 8 repeat commit",
+      1,
+      0,
+      0
+    ],
+    [
+      "standard 8 repeat reveal",
+      3,
+      1,
+      2
+    ],
+    [
+      "standard 63 commit",
+      1,
+      0,
+      0
+    ],
+    [
+      "standard 63 reveal",
+      6,
+      1,
+      2
+    ]
+  ],
+  "coldWarm": [
+    6234,
+    1728
+  ]
+}

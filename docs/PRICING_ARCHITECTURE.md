@@ -2,9 +2,13 @@
 
 ## Approved direction
 
-Anyone may register an available name for native ETH once. Network gas is separate. All buyers receive the same non-expiring ERC-721 rights. Standard mode skips the MOOP contract. An explicit optional discount mode checks the paying registrant at reveal. The shared schedule depends only on the length of the validated normalized label. Extension ID contributes to identity and availability, with no effect on price. Individual premium overrides require a separate owner decision.
+The owner selected permanent hardcoded native ETH prices in [ADR 0011](decisions/ADR-0011-OWNER_QUALIFICATION_DECISIONS.md). One schedule uses validated normalized label length alone across all extensions. No administrative pricing authority, adjustable base, per-name override or external oracle. Exact production amounts remain under review. Registration is a one-time payment plus separate network gas. Resale prices are independent.
 
-## Experimental schedule
+Standard mode makes no token call. For an explicitly authorized eligible MOOP registration, the permanent discount is 10%. Use integer wei and subtract `floor(standardWei × 1,000 / 10,000)` once. Check multiplication bounds, a positive final price and exact payment. See [MOOP eligibility](MOOP_INTEGRATION.md).
+
+## Historical v0.3.2 website fixtures
+
+The following 20% examples describe the unchanged simulation. The [later experimental tiers](stage-a/PRICING_MODEL_COMPARISON.md) also remain unapproved for production.
 
 | Normalized label length | Standard ETH | Standard wei | Discounted ETH at 20% |
 | --- | ---: | ---: | ---: |
@@ -18,7 +22,7 @@ Anyone may register an available name for native ETH once. Network gas is separa
 
 The simulation validates and normalizes ASCII labels before deriving length. Its 1–63 character limits and the price rows establish test vectors. The owner still decides permitted production lengths, including whether to allow one- and two-character names. The six-letter label `future` has the same experimental fee across all reserved demo suffixes. Its hypothetical counterparts under `.agent`, `.quantum`, `.asi` and `.own` illustrate the same rule and imply no suffix availability or activation.
 
-Use unsigned integer wei in contract-oriented calculations. The local model uses `BigInt`. Compute savings as `floor(standardWei × 2,000 / 10,000)` and subtract them from the standard price. This gives a final price rounded upward in wei and leaves every positive standard fee positive. Bound any adjustable base and percentage before multiplying or use a reviewed full-precision multiply/divide operation. Validate allowed modes explicitly. See the [model comparison](PRICING_MODEL_COMPARISON.md) and [MOOP research](MOOP_INTEGRATION.md). [Solidity integer types](https://docs.soliditylang.org/en/latest/types.html)
+The browser model uses integer `BigInt` arithmetic and 2,000 basis points for these historical rows. Use the approved 1,000 basis points for security qualification. [Historical comparison](PRICING_MODEL_COMPARISON.md) · [Solidity integer types](https://docs.soliditylang.org/en/latest/types.html)
 
 ## Payment and revenue
 

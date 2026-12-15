@@ -1,0 +1,427 @@
+{
+  "Authorization": {
+    "diagnostics": [
+      {
+        "code": "9576",
+        "label": "exact_predicate",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "rejection_guard",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x51b2182ad873c321b17f82ea43b8cd60bf3c0a490dfec88aa276b9e18630da10": "sat",
+      "0x53bf8f6615314029f4009c849cd7fd59107f00b763dbb58c7c4ae88f9cae7cb9": "sat",
+      "0x818e5d4785009b69c149a7d6ee06ad2f713efb020295f6bd4fcabb5601692331": "sat",
+      "0x93cfd3e679b875614f2b6138034c47b71debd4003f64fed9c20728a860dde0da": "sat",
+      "0xd3a25b7d797a64495096a5756af6712bf82e62d5964ba5faa8aa8d3f097044f5": "sat",
+      "0xfb28149ca0e75193f68e570157ddbee22e5247cd5bc37084e53657cbd8f5779b": "sat"
+    },
+    "sourceSha256": "0f3137cb699412ba864604a7b399f2dac06acdf5fff391b16107756e77b455ea"
+  },
+  "DemoCatalog": {
+    "diagnostics": [
+      {
+        "code": "9576",
+        "label": "write_once",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "positive_height",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x5bc9cb4b9b23f66aab4a85db7ac9e0d0f8a1b02451ad0f2b94df0cf6032419e4": "sat",
+      "0x66be63de12629d7e4424c877596fbe8bc350193ddf554617909485cbe46f930a": "sat"
+    },
+    "sourceSha256": "4a8fcb43c1713549771f6f21e3793f6988586b9309b60b792a528125987980d3"
+  },
+  "Economics": {
+    "diagnostics": [
+      {
+        "code": "9576",
+        "label": "fixed_rates",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "ten_percent_cap",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "moop_threshold",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x11a3112208cae66fbdb5d6ca29a705580756b9844e6e886ce8307714439f429b": "sat",
+      "0x8bd095fbdd15e5489691a3058f2e6ce2147cbf91eda7cc3407a1961b87e698ef": "sat",
+      "0xc37e414f9fcd0f851327c1e6a18275cb295fd674225f5a6ce7df28ac6635f862": "sat"
+    },
+    "sourceSha256": "ffffc8aad54ad4e1223e060af5f2fbb26c8bb7f349bec945f68cdc8e2b97b461"
+  },
+  "Lifecycle": {
+    "diagnostics": [
+      {
+        "code": "7650",
+        "label": "msg.sender.code.length != 0 && label.length >= minimumLength, \"issuance\"",
+        "message": "Assertion checker does not yet support this expression."
+      },
+      {
+        "code": "9576",
+        "label": "cleanup_frame",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "cleanup_deleted",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "replay_blocked",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "issuer_and_short_names",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x55bbf232ab23a2618017170f88b0397f806696702168638a9ce246f97dc06232": "sat",
+      "0x5f2e77da40c774b343b19e94e8ccfe27fdb8e978c9ad02c1ed32d3e7b5f22fb9": "sat",
+      "0x7bfc01efcf9dfddc4b8ccf027d85f52994790bcd7302eb19398ec655700f5068": "sat",
+      "0xbfd0f13812f989125b62e77ff1680019fa4c8b6126588c188bcf8d772e43b4e8": "sat"
+    },
+    "sourceSha256": "d83b241cdeaa831d595eebfc0a23527b5555475bed10fa1712b401418f581468"
+  },
+  "Mint": {
+    "diagnostics": [
+      {
+        "code": "2018",
+        "label": "function _mint(address to, uint256 tokenId) internal {",
+        "message": "Function state mutability can be restricted to view"
+      },
+      {
+        "code": "9576",
+        "label": "mint_only_when_unowned",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x1ae5fb121bdfa81a7f0ae386293ca2087c5126f497a891a001f7fa0bcf67febf": "sat"
+    },
+    "sourceSha256": "34925257ae8b3d0f2c3deba98dc036604b96b9fac4de5207cd018447092e29c4"
+  },
+  "Ownership": {
+    "diagnostics": [
+      {
+        "code": "8364",
+        "label": "ERC721NonexistentToken(tokenId);",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721NonexistentToken(tokenId);",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721InsufficientApproval(spender, tokenId);",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721InvalidApprover(auth);",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721InvalidReceiver(address(0));",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721InvalidSender(address(0));",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721InvalidReceiver(address(0));",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "8364",
+        "label": "ERC721IncorrectOwner(from, tokenId, previousOwner);",
+        "message": "Assertion checker does not yet implement type error"
+      },
+      {
+        "code": "6328",
+        "label": "authorized_transfer",
+        "message": "CHC: Assertion violation might happen here."
+      },
+      {
+        "code": "6328",
+        "label": "moved_and_cleared",
+        "message": "CHC: Assertion violation might happen here."
+      },
+      {
+        "code": "6328",
+        "label": "transfer_generation",
+        "message": "CHC: Assertion violation might happen here."
+      },
+      {
+        "code": "6328",
+        "label": "no_double_mint",
+        "message": "CHC: Assertion violation might happen here."
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x3a77f60d4b9c04df444d109b01778ad5e0e01038bb8709be8e9f957fd0ec1109": "unknown\n(:reason-unknown \"timeout\")",
+      "0x3b48f1b14f97c551887ff2d22c2e24f0219d47ce1d6505ee295dfb7e8e03b405": "unknown\n(:reason-unknown \"timeout\")",
+      "0x6aa34b64ee810d4fb6a1496d4a86686ca9faa5b6acecd16953f278581683f5bf": "unknown\n(:reason-unknown \"timeout\")",
+      "0x7b112931bbb73b8dc94c676c287bc95f1b09aea69854c56a22a7de1980abd2e7": "unknown\n(:reason-unknown \"timeout\")",
+      "0x8059735661d1e416480ece79336b5fe0bdedd7e52203446c2cfaa745ba1905c2": "unknown\n(:reason-unknown \"timeout\")",
+      "0x94cff431d7e4424362c3e248160c6cff484d3b4b802c16516f1f69d74e78e6e0": "unknown\n(:reason-unknown \"timeout\")",
+      "0xbf4a8e64b700c7271a687f7a095e7f69b8b3336205a01f3dd23a790ab5b545c5": "unknown\n(:reason-unknown \"timeout\")",
+      "0xecb3b3db22cd19bbf5d679af62bf9de8be9f405808ad3e5fa5bddc6c3591bc2b": "unknown\n(:reason-unknown \"timeout\")"
+    },
+    "sourceSha256": "af746a77efdcc70436bc8cb5e3baf53b2d1014f6f68c07bf56d9a4f16c661eaf"
+  },
+  "Profile": {
+    "diagnostics": [
+      {
+        "code": "9576",
+        "label": "size_gate",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "ipfs_envelope",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "ipns_envelope",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x1dd51896be2a097e7af0ce9b0531748102de47a8133327b8d5818e55505a2d30": "sat",
+      "0x30ea31ccdeb9b6750f298b179b2bb0e5285e752960a1a88c5e8178e32b250a2c": "sat",
+      "0x538ec8df3238514f0268f89f74176cf1567e4d80067fba1e5aabc6ca10bf9d82": "sat"
+    },
+    "sourceSha256": "be9c5918c38409324fde22625a142aadcbfa263fb49328bc219bec460438f35c"
+  },
+  "Records": {
+    "diagnostics": [
+      {
+        "code": "6328",
+        "label": "payment_reset",
+        "message": "CHC: Assertion violation might happen here."
+      },
+      {
+        "code": "6328",
+        "label": "content_reset",
+        "message": "CHC: Assertion violation might happen here."
+      },
+      {
+        "code": "9576",
+        "label": "explicit_payment",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "payment_authority",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "payment_sibling_unchanged",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "content_authority",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "content_sibling_unchanged",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "allowed_lengths",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x45f357c5bdf4854792282e1ed7cec8de414a2834a0e74f52067d5608afd73ca3": "sat",
+      "0x5e79fd282c1e52daefa849aff33553db6b33ed7db634302e12032a28656d924e": "sat",
+      "0x730ae57268e8e565a6a5bafcf1158b8e49d512dfc47b721c600de2853bd0b4e7": "sat",
+      "0x796553239407814a716e5977220d458732d33a1f6c22f915a1586847c71be167": "sat",
+      "0x88278793dd35120fa010c52aae289a51de9757cf96aa8b994882c46fc620497e": "sat",
+      "0xa4bead789a43125f02fa5825e8d43867e542db8b9ceb50dd903ccf1f26bd5996": "sat",
+      "0xb05d1f4d2764f02e10de7095eaa774958282af68f30125fa6a2d419bcd2d8477": "unknown\n(:reason-unknown \"timeout\")",
+      "0xfdbfba6f322addbf37d84a9453bedbb3fe3296c14f0952645d253fe22eb839ec": "unknown\n(:reason-unknown \"timeout\")"
+    },
+    "sourceSha256": "d829b540e489313b901d4cf8ca58228fbb619b15fe8aa9a494e5847cff52441c"
+  },
+  "RecordsStep": {
+    "diagnostics": [
+      {
+        "code": "5729",
+        "message": "BMC does not yet implement this type of function call."
+      },
+      {
+        "code": "5729",
+        "message": "BMC does not yet implement this type of function call."
+      },
+      {
+        "code": "5729",
+        "message": "BMC does not yet implement this type of function call."
+      },
+      {
+        "code": "5729",
+        "message": "BMC does not yet implement this type of function call."
+      },
+      {
+        "code": "5729",
+        "message": "BMC does not yet implement this type of function call."
+      },
+      {
+        "code": "3993",
+        "message": "The BMC engine of the SMTChecker is deprecated and will be removed in a future release. Please use the CHC engine instead."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "7812",
+        "message": "BMC: Assertion violation might happen here."
+      },
+      {
+        "code": "8084",
+        "message": "BMC analysis was not possible. No SMT solver (Z3 or cvc5) was available. None of the installed solvers was enabled."
+      }
+    ],
+    "engine": "bmc",
+    "queries": {
+      "0x606f2d80c14c1e1af164f8698cad949c98873119ded5386826074b0ff07711fa": "unsat",
+      "0x741638b4a5a2bc0340745382116c32cd541941589ca06ef4b8022682a35963b8": "unsat",
+      "0x74f3128ec4e16d8b9178b336758b7b015b1325e904cc04c3df4ee5ed2b127a21": "unsat",
+      "0x8ccd8d8490d3a7665ac7217b6418b9fd40cb0dcca330b3afd09aab66a8848159": "unsat",
+      "0x8dd15aea38d540e8d5820a990d59b783d7a46b58866a2a58c85c270369493e2f": "unsat",
+      "0xb89d950faf475a239a51bb8c7f90a9c5b4a62fd4b768b119f10e40ec3841ff49": "unsat",
+      "0xc0282edc81fc19202c4650f2b7fc157a523799dfe5090507f9e9bf4ad46995f4": "unsat",
+      "0xe2ebba7199440af72e7b41466791d33b63dd82ef15b6b40b79b1167990adea4b": "unsat",
+      "0xec023ffbdc8d59c6f3b9b7b44cd68771a374a27911dce48d0bafbddf3e4fd43f": "unsat"
+    },
+    "sourceSha256": "db2a762cd0abede0b5cc3df213adefa197180da30f2ef8fc6f561204bd084d24"
+  },
+  "intended": {
+    "diagnostics": [
+      {
+        "code": "9576",
+        "label": "assert(!(caller == oldOwner && oldOwner != holder && mayWrite));",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "assert(!(mayTransfer && caller != holder && mayWrite));",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "assert(!(expected == epoch && mayWrite));",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "assert(siblingStamp != current);",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x803ff711d309b4740443eb0155bf423d8378e9a33480f4438f9d5e609b855119": "sat",
+      "0x90024e6521ba13eacf7bd07afabde327c18a92ec238609ea319970c2b4cb1c68": "sat",
+      "0xd983a0458f3edc54c46619eb97a8d495f62e4b4447b648bd1af14b9dcc0f6084": "sat",
+      "0xe3c6d23391796bb473d8d3222629ffd03c461a0fb2a1b17a6a4477fe4393c4ed": "sat"
+    },
+    "sourceSha256": "51c0c2aafb710733e80aae3bc7783f188246dbdb4ba8a4617b0f9e11661f411a"
+  },
+  "negative": {
+    "diagnostics": [
+      {
+        "code": "6328",
+        "label": "assert(!(expected == epoch && mayWrite));",
+        "message": "CHC: Assertion violation happens here."
+      },
+      {
+        "code": "6328",
+        "label": "assert(siblingStamp != current);",
+        "message": "CHC: Assertion violation happens here."
+      },
+      {
+        "code": "9576",
+        "label": "assert(!(caller == oldOwner && oldOwner != holder && mayWrite));",
+        "message": "CHC: Assertion violation check is safe!"
+      },
+      {
+        "code": "9576",
+        "label": "assert(!(mayTransfer && caller != holder && mayWrite));",
+        "message": "CHC: Assertion violation check is safe!"
+      }
+    ],
+    "engine": "chc",
+    "queries": {
+      "0x44f79dc30b211e9314a019ee843fbd5625fcdd4847de61b2655b3ae72b9ddd74": "sat",
+      "0x61a3b8f6102fb5231742bec101a6c0558bd1b9d5a96a9b204dfa73f4e9b9f659": "sat",
+      "0x7172551980701b44780d2e28c22480eb8d5cda317792b7839ffa41d85b8cfe23": "unsat",
+      "0xc85d1b976ed89fc4ddc25f2b67a57a5330ca5e279c8a10bc6592d1becde9e03f": "unsat"
+    },
+    "sourceSha256": "dc1eb9f7ca32e8c19980dae189b84288c75125cb7f13accc438d136e7a1375bc"
+  }
+}

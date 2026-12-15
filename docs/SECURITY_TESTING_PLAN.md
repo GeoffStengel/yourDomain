@@ -1,5 +1,16 @@
 # Security testing plan
 
+## START owner qualification checks
+
+Apply [ADR 0012](decisions/ADR-0012-FIXED_MOOP_AND_LOCAL_QUALIFICATION.md) and review the [local security qualification](security-v050/COMPLETION_REPORT.md). These are acceptance criteria. The [local results](stage-d/COMPLETION_REPORT.md) include comparison variants and do not certify production compliance.
+
+1. Inspect deployment inputs, compiled code, dependencies, alternate entry points and role reachability. Exclude adjustable pricing, external price feeds, alternative discount rates, one-way increases and token substitution. Test all active and newly appended extensions against identical labels. Use experimental amounts until the owner approves the final constants.
+2. Verify the 10% rate exactly once, including rounding, fee caps and retry after an unavailable MOOP read. Enforce the finalized minimum of 10^18 units. Confirm no MOOP or promotional dependency on the standard path. Repeat ownership, approval, sale and transfer checks after balances disappear. Assert no protocol royalty, platform transfer fee or coupling to the resale price.
+3. Verify fully embedded artwork and metadata and permanent ownership after time advances. Remove company services and optional gateways from the test environment. Compare direct and independent reads and verify that changing gateway addresses and routing suffixes leaves token IDs and records unchanged. Require visible HTTPS origins and normal certificate and browser protections.
+4. Confirm no claim callback, token selector, sponsor privilege or contract dependency. No promotion implementation is authorized.
+
+## END owner qualification checks
+
 ## Local toolchain evaluation
 
 | Tool | Recommendation | Limits |
@@ -20,8 +31,8 @@ The contract tests below are planned for a separately authorized local implement
 | Canonical identity and catalog | Frozen vectors across client and contract, ASCII case rules, delimiter and length boundaries, invalid prefixes, duplicate extensions, duplicate in batch, per-extension uniqueness and cross-extension isolation. Verify no rename or delete capability. |
 | Owner and permissions | EOA and receiver-contract lifecycle, direct owner and ERC-721 transfer approvals, stale approval after transfer, privilege escalation and every admin role with full proposed powers. Assert no seizure, expiry, post-sale lockout, record bypass, or alternative mint path. |
 | Commitment | Correct sender and recipient, caller isolation, duplicate submissions, wrong secret, cross-contract and cross-chain mismatch, minimum/maximum age at exact boundaries, expired/deadline cases, two eligible registrants racing, single successful consume, and state preservation on failure. |
-| Pricing and discount | All length bounds, cross-extension equality, fixed tiers versus ratio base, exact wei and rounding. Prove zero MOOP calls on standard mode, including during token failures. In discount mode, test exact threshold, one unit below, temporary or moved balance, eligibility loss, missing code, oversized or malformed output, revert and the gas cap. Verify mode never changes and existing assets remain independent. |
-| ETH accounting | Exact amounts, under/overpayment, price decrease/increase, exact authorized cap, and no refund call, finalization atomicity, withdrawal limit, refused receiver, nested receiver behavior and unexpected surplus modeled locally. Assert balance inequalities, revenue conservation and stable existing assets through fee changes. |
+| Pricing and discount | All length bounds, cross-extension equality, permanent ETH tiers and fixed 1,000 basis points, exact wei and rounding. Prove zero MOOP calls on standard mode, including during token failures. In discount mode, test exact threshold, one unit below, temporary or moved balance, eligibility loss, missing code, oversized or malformed output, revert and the gas cap. Verify mode never changes and existing assets remain independent. |
+| ETH accounting | Exact amounts, under/overpayment, rejection of unauthorized price changes, exact authorized cap, and no refund call, finalization atomicity, withdrawal limit, refused receiver, nested receiver behavior and unexpected surplus modeled locally. Assert balance inequalities, revenue conservation and stable existing assets across registration modes. |
 | Records | Owner versus ERC-721 approval authority, validation and clearing, IPFS/IPNS paths, invalid or maximum payloads, rapid transfers and reinstated owner, stale epochs, event completeness and constant transfer work across populated records. |
 | Payment resolution | Match owner at the same canonical block. Reject unregistered, unknown, zero, malformed, stale and conflicting results. Cover resale, escrow, contract wallets, inability to receive or recover assets, self-transfer, callback onward transfer, confirmation delays and mock reorgs. Website writes must have zero impact on the recipient. |
 | Gateway boundaries | With gateways offline, read and manage records via a self-hosted node. Apply the proposed [gateway isolation and failure tests](GATEWAY_THREAT_MODEL.md) before any hosted pilot. |

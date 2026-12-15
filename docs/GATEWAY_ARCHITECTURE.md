@@ -1,6 +1,8 @@
 # Independent gateway architecture
 
-This proposal separates the permanent chain record from optional access services. It selects no gateway suffix, infrastructure provider or production extension. No gateway was built or installed. [Reference analysis](GATEWAY_REFERENCE_ANALYSIS.md) · [Threat model](GATEWAY_THREAT_MODEL.md)
+Under [ADR 0011](decisions/ADR-0011-OWNER_QUALIFICATION_DECISIONS.md), the preferred long-term experience is native resolution of the blockchain name without an additional suffix. Conventional HTTPS gateways are optional compatibility fallbacks. Keep gateway addresses and routing suffixes outside immutable ownership contracts, token identity and registered extensions. Anyone may run a resolver or gateway and use their own hosting or pinning. Public lookups require no provider account or permission.
+
+A fallback must show the actual HTTPS origin and preserve certificate validation, origin isolation and browser warnings. Never disguise the origin or relax browser security to retain the original address-bar appearance. A gateway outage must leave direct reads and independent alternatives usable. No gateway suffix, provider or production extension has been selected. [Reference analysis](GATEWAY_REFERENCE_ANALYSIS.md) · [Threat model](GATEWAY_THREAT_MODEL.md)
 
 ## Read-only path
 

@@ -10,7 +10,7 @@ All production risks remain open. Priorities reflect design impact, not measured
 | Misrouted ETH due to stale records or resolver spoofing | High | Resolver validates manifest, block freshness and transfer clearing end to end. |
 | MOOP behavior or privilege changes | High | Precision was verified at a pinned block. Independently review code, authority and bounded call behavior. Standard issuance and existing owner paths remain separate from discounted reveal. |
 | Unaffordable gas or unexpected fee volatility | High | Contracts and product benchmark realistic calldata, gas scenarios, quote behavior and fee disclosures. |
-| Permanent underpricing of scarce names | High | Review allocations, label rules, ETH-price and uptake scenarios before freezing fees. Adjustable pricing could affect only future registrations if approved. |
+| Permanent underpricing of scarce names | High | Review allocations, label rules, ETH-price and uptake scenarios before freezing fees. After deployment there is no repricing authority. |
 | Namespace collision or confusing spelling | High | Protocol defines canonical rules and collision policy. Extension selection and review require separate authorization. |
 | Inaccessible websites or tracking at gateways | High | Resolution team validates alternate origins, independent access and IPNS renewal. |
 | Immutable metadata incompatible with widely used clients | Medium | Metadata team measures return size and tests rendering before freeze. |

@@ -1,0 +1,13 @@
+{
+  "tools": {
+    "bin/anvil.exe": "dd5866e5293254aeabe9b0556f1052f84110dd362fb4e578e2529b7f8797302a",
+    "bin/cast.exe": "6ea1fec1eec2e924a1847925fd3f92e5976582cdb6f7885aea050c67866d8677",
+    "bin/forge.exe": "12fd3d15f5b807c3077688c0e1b28b2d2c7f8debd240f3ca9f7336806066af29",
+    "bin/gitleaks.exe": "17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c",
+    "bin/LICENSE": "e3884b252b3bfc045e55be43a34d1e80da070bc6f804ac95bf4660e97d62ebc6",
+    "bin/solc.exe": "a769165dc9e2f8d006e8ff2b57bf3caf5d905530f7a3fc0e98218a8fabd892e9"
+  },
+  "contractsVersion": "5.7.0",
+  "fileCount": 249,
+  "sourceTreeSha256": "1cfa484b1f0c8d266a8c166e1604eb4cc38b84c1feb82de0c13efd2f568c46f0"
+}

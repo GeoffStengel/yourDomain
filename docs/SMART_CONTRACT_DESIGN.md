@@ -34,7 +34,7 @@ Bind the registrar and registry addresses without a lasting setup key. Compare a
 5. The intended owner receives the non-expiring ERC-721 and may configure records without MOOP.
 6. Anyone reads ownership and active records independently. Owners may transfer under ERC-721 rules, which invalidates old records by epoch, then the recipient can set fresh records.
 
-Fixed wei prices and immutable ratios with a bounded adjustable base are alternatives pending owner review. Evaluate a bounded read of one ABI word within a tested gas stipend for discount mode. Arithmetic uses integer wei and basis points. Any failed discounted reveal preserves a valid commitment and cannot change its mode. [Pricing models](PRICING_MODEL_COMPARISON.md) · [Registration security](REGISTRATION_SECURITY.md)
+Use permanently hardcoded universal ETH tiers and the permanently fixed 10% optional MOOP discount under [ADR 0011](decisions/ADR-0011-OWNER_QUALIFICATION_DECISIONS.md). No configurable token, price authority, oracle or one-way increase. Verify the bounded one-word read, exact wei arithmetic and unchanged mode after failed reveals. The one-MOOP threshold and tier amounts remain under review. [Pricing](PRICING_ARCHITECTURE.md) · [Registration security](REGISTRATION_SECURITY.md)
 
 ## Records and validation
 

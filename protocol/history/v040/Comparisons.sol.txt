@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.39;
+pragma abicoder v2;
+
+import {Registrar, DomainRegistry} from "../Registrar.sol";
+
+// START isolated fee and availability comparisons
+contract Adjustable is Registrar {
+    address public immutable proposer;
+    uint256 public base = 0.01 ether;
+    uint256 public proposed;
+    uint256 public ready;
+
+    constructor(DomainRegistry d, address t, address payable r, uint16 b) Registrar(d, t, r, b) {
+        proposer = msg.sender;
+    }
+
+    function schedule(uint256 next) external {
+        require(msg.sender == proposer && proposed == 0);
+        require(next >= 0.005 ether && next <= 0.02 ether && next >= base * 9 / 10 && next <= base * 11 / 10);
+        proposed = next;
+        ready = block.timestamp + 2 days;
+    }
+
+    function execute() external {
+        require(proposed != 0 && block.timestamp >= ready);
+        base = proposed;
+        proposed = 0;
+    }
+
+    function _rate(uint256 length, uint256) internal view override returns (uint256) {
+        require(length >= 3);
+        uint256[6] memory ratios = [uint256(100), 40, 15, 8, 4, 2];
+        return (base * ratios[length >= 8 ? 5 : length - 3] + 1) / 2;
+    }
+}
+
+contract HighPrice is Registrar {
+    constructor(DomainRegistry d, address t, address payable r, uint16 b) Registrar(d, t, r, b) {
+        require(d.minimumLength() == 1);
+    }
+
+    function _rate(uint256 length, uint256 height) internal view virtual override returns (uint256) {
+        if (length == 1) return 10 ether;
+        if (length == 2) return 2 ether;
+        return super._rate(length, height);
+    }
+}
+
+contract PublicOpening is HighPrice {
+    uint256 public immutable start;
+    mapping(uint256 => uint256) public opened;
+    event Opened(uint256 length, uint256 height);
+
+    constructor(DomainRegistry d, address t, address payable r, uint16 b) HighPrice(d, t, r, b) {
+        start = block.timestamp;
+    }
+
+    function open(uint256 length) external {
+        require((length == 1 || length == 2) && opened[length] == 0);
+        require(block.timestamp >= start + (length == 1 ? 14 days : 7 days));
+        opened[length] = block.number;
+        emit Opened(length, block.number);
+    }
+
+    function _rate(uint256 length, uint256 height) internal view override returns (uint256) {
+        if (length < 3) require(opened[length] != 0 && height > opened[length]);
+        return super._rate(length, height);
+    }
+}
+
+contract DirectPayment is Registrar {
+    constructor(DomainRegistry d, address t, address payable r, uint16 b) Registrar(d, t, r, b) {}
+
+    function _account(uint256 fee) internal override {
+        (bool sent,) = treasury.call{value: fee}("");
+        require(sent);
+    }
+}
+
+contract LimitedPause is Registrar {
+    address public immutable guardian;
+    uint256 public until;
+
+    constructor(DomainRegistry d, address t, address payable r, uint16 b) Registrar(d, t, r, b) {
+        guardian = msg.sender;
+    }
+
+    function pauseOnce() external {
+        require(msg.sender == guardian && until == 0);
+        until = block.timestamp + 1 hours;
+    }
+
+    function _available() internal view override returns (bool) {
+        return block.timestamp >= until;
+    }
+}
+
+// END isolated fee and availability comparisons
+
+// START replaceable read-only support
+contract Reader {
+    DomainRegistry public immutable registry;
+
+    constructor(DomainRegistry source) {
+        registry = source;
+    }
+
+    function owner(uint256 id) external view returns (address) {
+        return registry.ownerOf(id);
+    }
+}
+
+contract ReaderChoice {
+    mapping(address => Reader) public selected;
+
+    function choose(Reader reader) external {
+        selected[msg.sender] = reader;
+    }
+}
+// END replaceable read-only support

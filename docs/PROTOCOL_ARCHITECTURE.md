@@ -4,11 +4,11 @@
 
 The product requirements are Ethereum mainnet chain ID 1, one-time native ETH registration with separate network gas, non-expiring ERC-721 ownership, owner-controlled records, fully on-chain essential state and NFT metadata, and public independently implementable resolution. Standard registration is open and has no MOOP dependency. Only an explicitly chosen discounted reveal checks the paying registrant's MOOP balance. Existing ownership is independent of registration pricing, MOOP and YourDomain-operated services.
 
-The browser prototype uses local simulated data. This document recommends a production architecture for owner review. The design, interfaces and performance estimates have yet to be implemented or independently audited. The [decision register](ARCHITECTURE_DECISIONS.md) records approvals and open choices.
+The website remains a local simulation. The [v0.4.0 experiment](stage-c/COMPLETION_REPORT.md) tested a local reference and comparison variants. [ADR 0012](decisions/ADR-0012-FIXED_MOOP_AND_LOCAL_QUALIFICATION.md) records the fixed policy. The [local security qualification](security-v050/COMPLETION_REPORT.md) tests atomic construction and public activation of reserved fixtures. Implementation choices below still require review.
 
 ## Recommended design
 
-One immutable ERC-721 registry serves an append-only catalog of extensions. It derives token IDs, enforces uniqueness, stores canonical name data and advances a record epoch on transfer. One fixed public registrar is the only calling contract allowed to issue a new token. Its public entry point applies the same name, commitment and exact payment rules to every account. Discount mode adds a bounded MOOP read and provides the same ownership outcome. A separate fixed resolver stores bounded records associated with the current owner epoch. The registry derives artwork and metadata from immutable name data. An independently readable universal schedule prices the validated normalized label length. Its governance depends on the [pricing model selected](PRICING_MODEL_COMPARISON.md).
+One immutable ERC-721 registry serves an append-only catalog of extensions. It derives token IDs, enforces uniqueness, stores canonical name data and advances a record epoch on transfer. One fixed public registrar is the only calling contract allowed to issue a new token. Its public entry point applies the same name, commitment and exact payment rules to every account. Discount mode adds a bounded MOOP read and provides the same ownership outcome. A separate fixed resolver stores bounded records associated with the current owner epoch. The registry derives artwork and metadata from immutable name data. An independently readable universal schedule prices the validated normalized label length. The universal ETH schedule is permanently hardcoded without administrative control or an oracle. The optional MOOP rate is fixed at 10%.
 
 ```mermaid
 flowchart LR
@@ -16,8 +16,7 @@ flowchart LR
   Registrar -->|"Discount mode only: bounded balance read"| MOOP["External MOOP contract"]
   Policies["Timelocked business roles"] -->|"Add validated extension"| Catalog["Append-only extension catalog"]
   Registrar -->|"Read extension"| Catalog
-  Registrar -->|"Quote validated label length and mode"| Pricing["Universal ETH schedule"]
-  Policies -.->|"Base only if Option B is approved"| Pricing
+  Registrar -->|"Validated label length and mode"| Pricing["Permanent ETH tiers and fixed 10% MOOP discount"]
   Registrar -->|"Mint through shared rules"| Registry["Immutable ERC-721 registry"]
   Registrar -->|"Accounted revenue withdrawals"| Treasury["Designated treasury"]
   Owner["Domain owner or approved transferrer"] -->|"ERC-721 transfer"| Registry
@@ -48,5 +47,5 @@ Shared ownership has a common failure domain even if policy and records are spli
 
 ## External dependencies
 
-Ethereum consensus and access to a suitable node underpin chain reads and writes. Wallets supply user authorization. MOOP is external and affects only discounted reveal. Timelock signers can influence future extension additions and the universal price base if Option B is approved. Treasury signers can withdraw accounted revenue. Indexers, hosted frontends, RPC providers and gateways are replaceable. IPFS and IPNS availability depends on independent publication and hosting, so a permanent token does not promise a working website. [Threat model](THREAT_MODEL.md) · [Independent resolution](DOMAIN_RESOLUTION.md)
+Ethereum consensus and access to a suitable node underpin chain reads and writes. Wallets supply user authorization. MOOP is external and affects only discounted reveal. Any future catalog authority may only append extensions under the same immutable prices. Gateway addresses and routing suffixes stay outside the ownership contracts. Treasury signers can withdraw accounted revenue. Indexers, hosted frontends, RPC providers and gateways are replaceable. IPFS and IPNS availability depends on independent publication and hosting, so a permanent token does not promise a working website. [Threat model](THREAT_MODEL.md) · [Independent resolution](DOMAIN_RESOLUTION.md)
 

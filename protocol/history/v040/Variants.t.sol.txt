@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.39;
+pragma abicoder v2;
+import {Harness, Registrar, DomainRegistry} from "./Fixtures.sol";
+import {PublicOpening, Adjustable, LimitedPause, Reader, ReaderChoice} from "../src/experiments/Comparisons.sol";
+
+// START business role limits
+contract VariantTest is Harness {
+    function testOpening() public {
+        setupPair("Comparisons.sol:PublicOpening", 1, 1500);
+        PublicOpening opening = PublicOpening(address(registrar));
+        vm.expectRevert();
+        vm.prank(other);
+        opening.open(2);
+        advance(7 days);
+        Registrar.Intent memory request = intent();
+        request.label = "ab";
+        request.ceiling = 2 ether;
+        submit(request, buyer);
+        advance(1);
+        vm.prank(other);
+        opening.open(2);
+        request.secret = bytes32(uint256(55));
+        submit(request, buyer);
+        advance(120);
+        reject(request, buyer, 2 ether);
+        request.secret = bytes32(uint256(123));
+        reject(request, buyer, 2 ether);
+        vm.expectRevert();
+        opening.open(2);
+        vm.expectRevert();
+        opening.open(1);
+        request.secret = bytes32(uint256(88));
+        buy(request, 2 ether);
+        require(domains.resolve(1, "ab") == buyer);
+        advance(7 days);
+        opening.open(1);
+        advance(1);
+        require(registrar.quote(2, "a", false) == 10 ether);
+    }
+
+    function testHigh() public {
+        setupPair("Comparisons.sol:HighPrice", 1, 1000);
+        Registrar.Intent memory request = intent();
+        request.label = "a";
+        request.ceiling = 10 ether;
+        buy(request, 10 ether);
+        require(domains.resolve(1, "a") == buyer);
+    }
+
+    function testAdjustable() public {
+        setupPair("Comparisons.sol:Adjustable", 3, 1500);
+        Adjustable fees = Adjustable(address(registrar));
+        buy(intent(), 0.01 ether);
+        vm.expectRevert();
+        vm.prank(other);
+        fees.schedule(0.011 ether);
+        vm.expectRevert();
+        fees.schedule(type(uint256).max);
+        fees.schedule(0.011 ether);
+        vm.expectRevert();
+        fees.schedule(0.01 ether);
+        vm.expectRevert();
+        fees.execute();
+        advance(2 days - 100);
+        Registrar.Intent memory request = intent();
+        request.label = "nextname";
+        submit(request, buyer);
+        advance(120);
+        fees.execute();
+        reject(request, buyer, 0.01 ether);
+        reject(request, buyer, 0.011 ether);
+        require(domains.ownerOf(id) == buyer);
+        request.ceiling = 0.011 ether;
+        buy(request, 0.011 ether);
+    }
+
+    function testPause() public {
+        setupPair("Comparisons.sol:LimitedPause", 3, 1500);
+        LimitedPause pause = LimitedPause(address(registrar));
+        buy(intent(), 0.01 ether);
+        Registrar.Intent memory request = intent();
+        request.label = "nextname";
+        submit(request, buyer);
+        advance(120);
+        vm.expectRevert();
+        vm.prank(other);
+        pause.pauseOnce();
+        pause.pauseOnce();
+        vm.expectRevert();
+        registrar.commit(bytes32(uint256(7)));
+        reject(request, buyer, 0.01 ether);
+        vm.prank(buyer);
+        domains.setWebsite(id, "ipns://xyz");
+        vm.prank(buyer);
+        domains.transferFrom(buyer, other, id);
+        require(domains.resolve(1, "longname") == other);
+        advance(1 hours);
+        vm.prank(buyer);
+        registrar.reveal{value: 0.01 ether}(request);
+        vm.expectRevert();
+        pause.pauseOnce();
+    }
+
+    function testDirectPaymentReject() public {
+        setupPair("Comparisons.sol:DirectPayment", 3, 1500);
+        treasury.configure(true, address(0), registrar, "");
+        Registrar.Intent memory request = intent();
+        submit(request, buyer);
+        advance(120);
+        reject(request, buyer, 0.01 ether);
+        require(domains.epoch(id) == 0);
+    }
+
+    function testReadersAndDuplicateMigrationRisk() public {
+        buy(intent(), 0.01 ether);
+        DomainRegistry original = domains;
+        ReaderChoice choice = new ReaderChoice();
+        Reader first = new Reader(original);
+        vm.prank(buyer);
+        choice.choose(first);
+        Reader second = new Reader(original);
+        vm.prank(buyer);
+        choice.choose(second);
+        require(choice.selected(buyer).owner(id) == buyer);
+        vm.expectRevert();
+        vm.prank(address(second));
+        domains.issue(1, "newname", other);
+        setupPair("Registrar.sol:Registrar", 3, 1500);
+        Registrar.Intent memory request = intent();
+        request.owner = other;
+        buy(request, 0.01 ether);
+        require(original.ownerOf(id) == buyer && domains.ownerOf(id) == other);
+    }
+}
+// END business role limits

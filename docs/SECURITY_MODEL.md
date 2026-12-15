@@ -7,7 +7,7 @@
 | Token owner | Holds the signing keys and controls transfers and record writes. Key compromise or loss has lasting consequences. |
 | ERC-721 approved party | Can transfer within standard token approvals. The design recommends owner-only record updates. |
 | Registration manager | Validates public issuance and may mint unique names only through the documented route. Pricing affects issuance only. Only discounted issuance depends on MOOP. |
-| Administrator or treasury | Receives proceeds and may have bounded, disclosed pricing controls after review. No seizure, owner/record edits, arbitrary mint or forced renewal. |
+| Administrator or treasury | Treasury can receive authorized proceeds only. No pricing or discount control, token substitution, seizure, owner or record edits, arbitrary mint or forced renewal. |
 | Ethereum mainnet | Authoritative for current and historical state, subject to consensus, finality and availability. |
 | MOOP | External ERC-20 contract and any upstream privileges affect only the optional discount. Precision was verified at a pinned block, and independent bytecode and privilege review remains a deployment gate. |
 | RPC, browser and gateway | Can mislead clients, filter or lag. Use configurable endpoints, block-aware checks, verified manifests, origin isolation and independent operation. |
