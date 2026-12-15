@@ -1,3 +1,4 @@
+import { describeDomain } from './domain-catalog.js';
 import { createDomainArtwork } from './domain-artwork.js';
 import { isDemoAddress, resolveDemoDomainRecords, resolveDemoPaymentAddress, validateDemoDomainRecords } from './domain-records.js';
 import { onDemoStateChange, readDemoState, updateDemoState } from './demo-storage.js';
@@ -50,25 +51,35 @@ export function initDomainManagement() {
     domainList.replaceChildren();
     domainSelect.replaceChildren();
     byId('empty-dashboard').hidden = owned.length > 0;
-    managementControls.hidden = manageableDomains.length === 0;
+    const count = manageableDomains.length;
+    byId('account-count').textContent = count;
+    byId('owned-count').textContent = count;
+    byId('add-another').hidden = !owned.length;
+    if (!manageableDomains.some(({ name }) => name === selectedName)) managementControls.hidden = true;
 
     for (const domain of owned) {
-      const title = element('h2', domain.name);
+      const { theme, label, suffix } = describeDomain(domain.name);
+      const thumbnail = element('div', undefined, 'holding-thumb');
+      thumbnail.dataset.art = theme;
+      const title = element('h3', label);
+      title.append(element('span', suffix));
       const stateLabel = element('p', domain.recipient ? 'Transferred to ' + domain.recipient : 'Demo holding · No expiry');
       const heading = element('div');
       heading.append(title, stateLabel);
       const row = element('li', undefined, 'holding-row');
-      row.append(heading);
+      row.append(thumbnail, heading);
 
       if (!domain.recipient) {
-        const editButton = actionButton('Edit records', () => {
+        const editButton = actionButton('Manage', () => {
+          managementControls.hidden = false;
           if (domainSelect.value !== domain.name) {
             domainSelect.value = domain.name;
             populateForm();
           }
           contentInput.focus();
         }, 'button-secondary');
-        editButton.setAttribute('aria-label', 'Edit records for ' + domain.name);
+        editButton.setAttribute('aria-label', 'Manage ' + domain.name);
+        editButton.setAttribute('aria-controls', 'management-controls');
         row.append(editButton);
         const option = element('option', domain.name);
         option.value = domain.name;
@@ -79,18 +90,19 @@ export function initDomainManagement() {
       const address = resolveDemoPaymentAddress(domain.name, owned);
       const summary = element('dl', undefined, 'record-summary payment-summary');
       summary.append(
-        element('dt', 'Current NFT owner'), element('dd', address || 'Owner address unavailable', 'owner-address'),
+        element('dt', 'Current NFT owner'), element('dd', isDemoAddress(domain.ownerAddress) ? domain.ownerAddress : 'Owner address unavailable', 'owner-address'),
         element('dt', 'Resolved ETH address'), element('dd', address || 'Unresolved', 'payment-address'),
         element('dt', 'Website'), element('dd', contentReference || 'No content reference'),
       );
-      row.append(summary);
+      const details = element('details', undefined, 'holding-details');
+      details.append(element('summary', 'Records & NFT preview'), summary);
       if (address) {
         const feedback = element('p');
         feedback.setAttribute('role', 'status');
         const copy = actionButton('Copy demo address', async () => {
           if (resolveDemoPaymentAddress(domain.name, readDemoState().owned) !== address) {
             render();
-            status.textContent = 'Ownership changed. Review the current demo address.';
+            status.textContent = 'Payment record changed. Review the current demo address.';
             return;
           }
           try {
@@ -103,7 +115,7 @@ export function initDomainManagement() {
         copy.setAttribute('aria-label', 'Copy demo address for ' + domain.name);
         const actions = element('div', undefined, 'copy-actions');
         actions.append(copy, feedback);
-        row.append(actions);
+        details.append(actions);
       }
       const records = element('dl', undefined, 'record-summary');
       if (typeof domain.registeredAt === 'string' && !Number.isNaN(Date.parse(domain.registeredAt))) {
@@ -114,9 +126,11 @@ export function initDomainManagement() {
         records.append(element('dt', 'Demo registration date'), dateRecord);
       }
       records.append(element('dt', 'Verification'), element('dd', 'Local simulation'));
-      const details = element('details', undefined, 'holding-details');
       details.dataset.domainName = domain.name;
-      details.append(element('summary', 'NFT preview and details'), records);
+      details.append(records);
+      if (isDemoAddress(domain.receivingAddress)) {
+        details.append(element('p', 'Inactive legacy comparison · ' + domain.receivingAddress));
+      }
       details.open = expandedNames.has(domain.name);
 
       function showArtwork() {
@@ -152,6 +166,12 @@ export function initDomainManagement() {
     status.focus();
   }
 
+  byId('close-management').addEventListener('click', () => {
+    managementControls.hidden = true;
+    transferPanel.open = false;
+    byId('transfer-form').reset();
+    domainList.querySelectorAll('.holding-row > button')[domainSelect.selectedIndex]?.focus();
+  });
   domainSelect.addEventListener('change', populateForm);
   byId('management-form').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -166,6 +186,8 @@ export function initDomainManagement() {
       records.recordType = recordType.value;
       records.recordValue = recordValue.value.trim();
     }
+    records.paymentAddress = records.receivingAddress;
+    delete records.receivingAddress;
     updateDomain('Demo records saved in this browser.', (domain) => Object.assign(domain, records));
   });
 
@@ -178,8 +200,8 @@ export function initDomainManagement() {
       recipientAddress.focus();
       return;
     }
-    const currentOwner = resolveDemoPaymentAddress(domainSelect.value, manageableDomains);
-    if (newOwner.toLowerCase() === currentOwner?.toLowerCase()) {
+    const currentOwner = manageableDomains.find(({ name }) => name === domainSelect.value)?.ownerAddress;
+    if (isDemoAddress(currentOwner) && newOwner.toLowerCase() === currentOwner.toLowerCase()) {
       status.textContent = 'Choose a different demo owner for this transfer.';
       recipientAddress.focus();
       return;
@@ -194,6 +216,7 @@ export function initDomainManagement() {
       domain.ownerAddress = newOwner;
       delete domain.contentReference;
       delete domain.receivingAddress;
+      delete domain.paymentAddress;
       delete domain.recordType;
       delete domain.recordValue;
     });

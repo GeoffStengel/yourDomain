@@ -4,16 +4,17 @@ import { resolveDemoPaymentAddress } from '../js/domain-records.js';
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const browserPath = process.env.YOURDOMAIN_BROWSER
   || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const localOrigin = process.env.YOURDOMAIN_LOCAL_ORIGIN;
+if (localOrigin) assert.match(localOrigin, /^http:\/\/127\.0\.0\.1:\d+$/);
 const screenshotDirectory = process.env.YOURDOMAIN_SCREENSHOTS;
 const siteRoot = fileURLToPath(new URL('../', import.meta.url));
-const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const urlPrefix = '/preview/ipfs/demo-root/';
 const viewports = [[320, 740], [360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 1000]];
 const themeToggle = '#theme-toggle-button';
@@ -68,7 +69,7 @@ const server = createServer(async (request, response) => {
   }
   const relativePath = pathname.slice(urlPrefix.length) || 'index.html';
   const contentType = contentTypes[extname(relativePath)];
-  if (!pathname.startsWith(urlPrefix) || !contentType || !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\.[a-z]+$/.test(relativePath)) {
+  if (!pathname.startsWith(urlPrefix) || !contentType || (relativePath !== 'vendor/gsap/gsap.min.js' && !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\.[a-z]+$/.test(relativePath))) {
     response.writeHead(404).end();
     return;
   }
@@ -81,13 +82,17 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port;
-const browserProfile = await mkdtemp(join(tmpdir(), 'yourdomain-browser-'));
-const browser = spawn(browserPath, [
+const pickerOrigin = process.env.YOURDOMAIN_PICKER;
+if (pickerOrigin) assert.match(pickerOrigin, /^http:\/\/127\.0\.0\.1:\d+$/);
+await mkdir(join(siteRoot, 'local'), { recursive: true });
+const browserProfile = await mkdtemp(join(siteRoot, 'local', 'yourdomain-browser-'));
+function launch() { return spawn(browserPath, [
   '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
   '--disable-background-networking', '--disable-sync', '--no-proxy-server', '--remote-debugging-port=0',
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
   '--user-data-dir=' + browserProfile, 'about:blank',
-], { stdio: 'ignore', windowsHide: true });
+], { stdio: 'ignore', windowsHide: true }); }
+let browser = launch();
 let startupError;
 browser.on('error', (error) => { startupError = error; });
 const sockets = [];
@@ -134,7 +139,7 @@ async function connectTarget(target) {
     }
     if (method === 'Network.requestWillBeSent') {
       const url = params.request.url;
-      if (!url.startsWith(origin + '/') && !url.startsWith('data:')) externalRequests.add(url);
+      if (!url.startsWith(origin + '/') && !(localOrigin && url.startsWith(localOrigin + '/')) && !(pickerOrigin && url.startsWith(pickerOrigin + '/')) && !url.startsWith('data:')) externalRequests.add(url);
     }
     if (method === 'Network.responseReceived' && params.response.status >= 400) {
       browserErrors.add(params.response.status + ' ' + params.response.url);
@@ -181,6 +186,7 @@ async function connectTarget(target) {
     assert.equal(navigation.errorText, undefined, 'browser navigation failed for ' + url);
     await Promise.race([loaded, delay(5000, false, { ref: false })]);
     await waitFor(() => evaluate('document.readyState === "complete" && !!document.querySelector("#main-content")'), 'page content for ' + path);
+    assert.equal(await evaluate('document.querySelector("link[rel=icon]")?.href'), origin + urlPrefix + 'favicon.svg');
   }
 
   return {
@@ -205,6 +211,31 @@ try {
   const target = await (await fetch(protocolOrigin + '/json/new?about:blank', { method: 'PUT', signal: AbortSignal.timeout(5000) })).json();
   const page = await connectTarget(target);
 
+  if (pickerOrigin && localOrigin) {
+    const { probe } = await import('./picker-probe.mjs');
+    await probe(page,localOrigin,pickerOrigin,waitFor,protocolOrigin,connectTarget);
+  } else if (process.env.YOURDOMAIN_READINESS && localOrigin) {
+    const { readiness } = await import('./readiness-browser.mjs');
+    const mode = process.env.YOURDOMAIN_READINESS;
+    await readiness(page, localOrigin, waitFor, inspectVisibleLayout, mode);
+    if (mode === 'content') {
+      await closeBrowser().catch(() => {});
+      await waitFor(() => browser.exitCode !== null, 'clean browser shutdown');
+      closeBrowser = undefined;
+      await rm(join(browserProfile, 'DevToolsActivePort'), { force: true });
+      browser = launch();
+      const port = await waitFor(async () => (await readFile(join(browserProfile, 'DevToolsActivePort'), 'utf8')
+        .catch(() => '')).split(/\r?\n/)[0], 'restart');
+      assert.match(port, /^\d+$/);
+      const tab = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
+      await readiness(await connectTarget(tab), localOrigin, waitFor, inspectVisibleLayout, 'restart');
+    }
+  } else if (process.env.YOURDOMAIN_LAB_TEST === '1' && localOrigin) {
+    const { runLab } = await import('./lab-smoke.mjs');
+    await runLab(page, localOrigin, waitFor, inspectVisibleLayout, screenshotDirectory);
+  } else await runDemo();
+
+  async function runDemo() {
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `
     new MutationObserver((records, observer) => {
       if (document.querySelector('link[rel=stylesheet]')) {
@@ -221,8 +252,8 @@ try {
       return ['--paper', '--surface', '--ink', '--muted', '--line', '--button-ink', '--accent', '--highlight']
         .map((token) => rootStyles.getPropertyValue(token).trim());
     })()`);
-    const colors = selectedTheme === 'fuchsia' ? ['#e879f9', '#33243e'] : ['#6dd9be', '#203d40'];
-    assert.deepEqual(tokens, ['#101820', '#1c2933', '#f2f5f6', '#b1c1cb', '#354650', '#101820', ...colors]);
+    const colors = selectedTheme === 'fuchsia' ? ['#e879f9', '#33243e'] : ['#42f5da', '#103636'];
+    assert.deepEqual(tokens, ['#030b19', '#091b30', '#f4f9ff', '#b6cbde', '#29465e', '#02161f', ...colors]);
     assert.equal(await targetPage.evaluate('document.querySelector("#theme-toggle-button").getAttribute("aria-pressed")'), String(selectedTheme === 'fuchsia'));
   }
 
@@ -269,21 +300,21 @@ try {
     await navigate('index.html');
     for (const [width, height] of viewports) {
       await inspectWidth(width, height);
-      assert(await page.evaluate('document.querySelector(".primary-nav").getBoundingClientRect().top >= document.querySelector(".site-header-inner").getBoundingClientRect().bottom'));
+      assert(await page.evaluate('document.querySelector(".primary-nav").getBoundingClientRect().top >= document.querySelector(".site-header-inner").getBoundingClientRect().top'));
       assert(await page.evaluate('document.querySelector(".primary-nav").getBoundingClientRect().height < 60'));
       assert(await page.evaluate('document.querySelector("#domain-label").getBoundingClientRect().height >= 48'));
-      assert(await page.evaluate('document.querySelector("#domain-search-form button").getBoundingClientRect().bottom <= 380'));
-      assert(await page.evaluate('[...document.querySelectorAll(".extension-row")].every((row) => row.getBoundingClientRect().height >= 60 && row.getBoundingClientRect().height <= 72)'));
+      assert(await page.evaluate('document.querySelector("#domain-search-form button").getBoundingClientRect().bottom <= 495'));
+      assert(await page.evaluate('[...document.querySelectorAll(".extension-row")].every((row) => row.getBoundingClientRect().height >= 100 && row.getBoundingClientRect().height <= 275)'));
       if (width === 390 || width === 1440) await screenshot('home-' + width);
     }
     assert.equal(await page.evaluate('[...document.querySelectorAll(".extension-price strong")].every((price) => price.textContent === "0.004 ETH")'), true);
     assert.equal(await page.evaluate('document.querySelectorAll("#experimental-price-schedule > div").length'), 7);
-    assert.equal(await page.evaluate('document.querySelectorAll(".benefits svg").length'), 3);
+    assert.equal(await page.evaluate('document.querySelectorAll(".fact-grid svg").length'), 3);
     assert.equal(await page.evaluate('document.querySelector(".search-panel").classList.contains("panel")'), false);
     await page.click('.pricing-panel summary');
     for (const [width, height] of viewports) await inspectWidth(width, height);
     await inspectWidth(390, 844);
-    await page.evaluate('document.querySelector(".benefits").scrollIntoView({block:"end"})');
+    await page.evaluate('document.querySelector(".fact-grid").scrollIntoView({block:"end"})');
     await screenshot('pricing-benefits-390');
     await page.click('.pricing-panel summary');
     await page.evaluate('window.scrollTo(0, 0)');
@@ -295,9 +326,9 @@ try {
       ['.primary-nav a[aria-current]', '.primary-nav a[aria-current]'],
       ['.extension-select .field-hint', '.extension-select'],
       ['.extension-name strong', '.extension-select'],
-      ['.benefits span', '.benefits li'],
-      ['.fact-grid dt', '.fact-grid .panel'],
-      ['#domain-label', '.search-panel', 'borderTopColor', 3],
+      ['.fact-grid dd', '.fact-grid'],
+      ['.fact-grid dt', '.fact-grid'],
+      ['.search-field', '.search-panel', 'borderTopColor', 3],
     ]) {
       const contrast = await page.evaluate('(' + sampleContrast.toString() + ')(' + JSON.stringify(selector) + ',' + JSON.stringify(background) + ',' + JSON.stringify(property) + ')');
       assert(contrast >= minimum, 'text contrast for ' + selector);
@@ -332,7 +363,8 @@ try {
     await page.click(themeToggle);
     await assertTheme(page, selectedTheme);
     assert.equal(await page.evaluate('performance.getEntriesByType("resource").length'), resourceCount, 'theme switching creates no asset requests');
-    assert.deepEqual(await page.evaluate('Array.from(document.querySelectorAll(".primary-nav a"), (link) => link.textContent)'), ['Discover', 'My domains', 'How it works', 'Cart']);
+    assert.deepEqual(await page.evaluate('Array.from(document.querySelectorAll(".primary-nav a"), (link) => link.textContent)'), ['Discover', 'My domains', 'How it works']);
+    assert(await page.evaluate('document.querySelector(".cart-nav-link").href.endsWith("/checkout.html")'));
     await page.evaluate('document.querySelector(".site-footer a:last-child").focus()');
     assert(await page.evaluate('document.activeElement.getBoundingClientRect().bottom <= innerHeight'));
     await page.evaluate('window.scrollTo(0, 0)');
@@ -425,31 +457,30 @@ try {
     await inspectWidth(320, 740);
     assert.match(await page.text('#owned-domains'), /alpha.example/);
     assert.equal(await page.text('.owner-address'), demoWalletAddress);
-    assert.equal(await page.text('.payment-address'), demoWalletAddress);
-    await page.evaluate('Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text) => { window.copiedDemoAddress = text; } } })');
-    await page.click('.copy-actions button');
-    await fieldStatus('.copy-actions p', 'copied');
-    assert.equal(await page.evaluate('window.copiedDemoAddress'), demoWalletAddress);
-    await page.evaluate('navigator.clipboard.writeText = async () => { throw Error("clipboard blocked"); }');
-    await page.click('.copy-actions button');
-    await fieldStatus('.copy-actions p', 'manually');
-    const paymentContrast = await page.evaluate('(' + sampleContrast.toString() + ')(".payment-address", ".holdings-list")');
-    assert(paymentContrast >= 4.5);
-    console.log('Resolved address contrast ' + paymentContrast.toFixed(2) + ':1');
+    assert.equal(await page.text('.payment-address'), 'Unresolved');
+    assert.equal(await page.evaluate('document.querySelector(".copy-actions")'), null);
+    assert.equal(await page.evaluate('document.querySelector("#management-controls").hidden'), true);
     assert.equal(await page.evaluate('document.querySelector(".transfer-panel").open'), false);
     assert.equal(await page.evaluate('document.querySelector(".holding-artwork")'), null);
-    await page.click('[aria-label="Edit records for alpha.example"]');
+    await page.click('[aria-label="Manage alpha.example"]');
     assert.equal(await page.evaluate('document.activeElement.id'), 'content-reference');
+    await page.click('#close-management');
+    assert(await page.evaluate('document.querySelector("#management-controls").hidden'));
+    assert.equal(await page.evaluate('document.activeElement.getAttribute("aria-label")'), 'Manage alpha.example');
+    await page.click('[aria-label="Manage alpha.example"]');
     await page.setField('#content-reference', '/ipfs/../foo');
     await page.click('#management-form button');
     await fieldStatus('#dashboard-status', 'without dot segments');
     await page.setField('#content-reference', '/ipfs/bafyexample');
-    await page.click('.comparison-record summary');
+    await page.setField('#receiving-address', '0x' + '0'.repeat(40));
+    await page.click('#management-form button');
+    await fieldStatus('#dashboard-status', 'nonzero');
+    assert.equal(await page.text('.payment-address'), 'Unresolved');
     await page.setField('#receiving-address', comparisonAddress);
     await page.click('#management-form button');
     await fieldStatus('#dashboard-status', 'saved');
-    assert.equal(await page.text('.payment-address'), demoWalletAddress);
-    await page.click('.comparison-record summary');
+    assert.equal(await page.text('.payment-address'), comparisonAddress);
+    assert.equal(await page.text('.owner-address'), demoWalletAddress);
     await page.evaluate('window.scrollTo(0, 0)');
     for (const [width, height] of viewports) {
       await inspectWidth(width, height);
@@ -458,10 +489,21 @@ try {
     await page.click('.holding-details summary');
     await waitFor(() => page.evaluate('document.querySelector(".holding-artwork")?.naturalWidth > 0'), 'on-demand SVG preview');
     assert.match(await page.text('.holding-details'), /Local simulation/);
+    await page.evaluate('Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text) => { window.copiedDemoAddress = text; } } })');
+    await page.click('.copy-actions button');
+    await fieldStatus('.copy-actions p', 'copied');
+    assert.equal(await page.evaluate('window.copiedDemoAddress'), comparisonAddress);
+    await page.evaluate('navigator.clipboard.writeText = async () => { throw Error("clipboard blocked"); }');
+    await page.click('.copy-actions button');
+    await fieldStatus('.copy-actions p', 'manually');
+    const paymentContrast = await page.evaluate('(' + sampleContrast.toString() + ')(".payment-address", ".holding-row")');
+    assert(paymentContrast >= 4.5);
+    console.log('Resolved address contrast ' + paymentContrast.toFixed(2) + ':1');
     await inspectWidth(320, 740);
     await page.evaluate('document.querySelector(".holding-details").scrollIntoView({block:"center"})');
     await screenshot('dashboard-details-320');
     await navigate('pages/dashboard.html');
+    await page.click('[aria-label="Manage alpha.example"]');
     assert.equal(await page.evaluate('document.querySelector("#content-reference").value'), '/ipfs/bafyexample');
     assert.equal(await page.evaluate('document.querySelector("#receiving-address").value'), comparisonAddress);
     await page.setField('#content-reference', '/ipns/demo-key');
@@ -472,19 +514,19 @@ try {
     await secondaryPage.setField('#domain-label', 'alpha');
     await secondaryPage.click('#domain-search-form button');
     assert.match(await secondaryPage.text('#search-results'), /\/ipns\/demo-key/);
-    assert.match(await secondaryPage.text('.payment-address'), new RegExp(demoWalletAddress));
-    assert.doesNotMatch(await secondaryPage.text('#search-results'), new RegExp(comparisonAddress));
+    assert.match(await secondaryPage.text('.payment-address'), new RegExp(comparisonAddress));
+    assert.doesNotMatch(await secondaryPage.text('#search-results'), new RegExp(demoWalletAddress));
 
     await page.click('.transfer-panel summary');
     await inspectWidth(320, 740);
     await page.setField('#transfer-recipient', 'Demo recipient <team>');
     await page.click('#transfer-form button');
-    assert.equal(await page.text('.payment-address'), demoWalletAddress);
+    assert.equal(await page.text('.payment-address'), comparisonAddress);
     await page.click('#confirm-transfer');
     await page.setField('#transfer-address', '0x' + '0'.repeat(40));
     await page.click('#transfer-form button');
     await fieldStatus('#dashboard-status', 'nonzero');
-    assert.equal(await page.text('.payment-address'), demoWalletAddress);
+    assert.equal(await page.text('.payment-address'), comparisonAddress);
     await page.setField('#transfer-address', demoWalletAddress);
     await page.click('#transfer-form button');
     await fieldStatus('#dashboard-status', 'different demo owner');
@@ -497,10 +539,10 @@ try {
     await waitFor(async () => (await secondaryPage.text('#search-results')).includes('No content reference'), 'transfer invalidates published demo records');
     assert.match(await secondaryPage.text('#search-results'), /Registered in demo/);
     assert.equal(await page.text('.owner-address'), recipientAddress);
-    assert.equal(await page.text('.payment-address'), recipientAddress);
-    assert.match(await secondaryPage.text('.payment-address'), new RegExp(recipientAddress));
+    assert.equal(await page.text('.payment-address'), 'Unresolved');
+    assert.match(await secondaryPage.text('.payment-address'), /Unresolved/);
     await navigate('pages/dashboard.html');
-    assert.equal(await page.text('.payment-address'), recipientAddress);
+    assert.equal(await page.text('.payment-address'), 'Unresolved');
     assert.equal(await page.evaluate('document.querySelector("#receiving-address").value'), '');
     await inspectWidth(390, 844);
     await screenshot('transferred-390');
@@ -519,12 +561,12 @@ try {
     await page.click('#verify-demo-discount');
     await fieldStatus('#checkout-status', 'verified');
     assert.equal(await page.text('#standard-fee'), '0.01 ETH');
-    assert.equal(await page.text('#discount-fee'), '−0.002 ETH');
-    assert.equal(await page.text('#registration-fee'), '0.008 ETH');
+    assert.equal(await page.text('#discount-fee'), '−0.001 ETH');
+    assert.equal(await page.text('#registration-fee'), '0.009 ETH');
     assert.match(await page.text('#cart-items'), /6 characters · 0.01 ETH standard/);
-    assert.match(await page.text('#cart-items'), /−0.002 ETH MOOP discount · 0.008 ETH registration/);
+    assert.match(await page.text('#cart-items'), /−0.001 ETH MOOP discount · 0.009 ETH registration/);
     assert.equal(await page.text('#network-fee'), '0.0012 ETH');
-    assert.equal(await page.text('#checkout-total'), '0.0092 ETH');
+    assert.equal(await page.text('#checkout-total'), '0.0102 ETH');
     for (const [width, height] of viewports) {
       await inspectWidth(width, height);
       if (width === 390 || width === 1440) await screenshot('checkout-' + width);
@@ -532,7 +574,7 @@ try {
     await page.setField('#demo-moop-balance', '0');
     await fieldStatus('#checkout-status', 'scenario changed');
     assert.equal(await page.evaluate('document.querySelector("' + registrationButton + '").disabled'), true);
-    assert.equal(await page.text('#registration-fee'), '0.008 ETH');
+    assert.equal(await page.text('#registration-fee'), '0.009 ETH');
     await page.setField('#demo-moop-balance', '1');
     await fieldStatus('#checkout-status', 'scenario changed');
     await page.click('#verify-demo-discount');
@@ -550,8 +592,13 @@ try {
     const svg = Buffer.from(metadata.image.split(',')[1], 'base64').toString();
     assert.match(svg, /studio\.example/);
     assert.doesNotMatch(svg, /(?:href=|<script|<foreignObject)/i);
+    for (const summary of ['#metadata-preview', '#token-uri-preview']) {
+      await page.click('details:has(' + summary + ') summary');
+      assert(await page.evaluate('document.querySelector("' + summary + '").clientHeight > 0'));
+      await inspectWidth(320, 740);
+    }
     const artModule = origin + urlPrefix + 'js/domain-artwork.js';
-    for (const [name, color] of [['alpha.test', '#edc75c'], ['alpha.invalid', '#a83f2e']]) {
+    for (const [name, color] of [['alpha.test', '#231047'], ['alpha.invalid', '#451535']]) {
       const art = await page.evaluate('import(' + JSON.stringify(artModule) + ').then((module) => module.createDomainArtwork(' + JSON.stringify(name) + '))');
       assert(Buffer.from(art.image.split(',')[1], 'base64').toString().includes(color));
     }
@@ -585,7 +632,9 @@ try {
     await page.evaluate('localStorage.setItem("domain-demo:state-v2","{malformed"); localStorage.setItem("domain-demo:owned","42");');
     await navigate('pages/dashboard.html');
     assert.equal(await page.evaluate('document.querySelector("#empty-dashboard").hidden'), false);
-
+    for (const [width, height] of viewports) await inspectWidth(width, height);
+    await page.click('#dashboard-extensions [data-art="gold"]');
+    await waitFor(() => page.evaluate('document.querySelector("#domain-extension")?.value === ".test"'), 'dashboard opens the chosen demo extension');
     for (const path of ['pages/domains.html', 'pages/about.html', 'pages/marketplace.html', 'pages/support.html',
       'policies/privacy.html', 'policies/registration-policy.html', 'policies/terms.html']) {
       await navigate(path);
@@ -602,6 +651,10 @@ try {
     await inspectWidth(390, 844);
     await page.click('#header-wallet-button');
     await fieldStatus('#header-wallet-status', 'Demo wallet connected');
+    for (const width of [320, 360, 375, 480, 576, 390]) {
+      await inspectWidth(width, 844);
+      assert(await page.evaluate('document.querySelector(".site-header").offsetHeight <= 125'), 'connected mobile header at ' + width);
+    }
     await page.send('Page.bringToFront');
     await page.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
     const walletLink = await page.evaluate('(() => { const box = document.querySelector(".cart-nav-link").getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; })()');
@@ -637,6 +690,42 @@ try {
   await page.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: restrictedStorage.identifier });
   console.log('Checked early theme application, theme persistence, invalid preferences and restricted storage.');
 
+  if (localOrigin) {
+    await page.send('Fetch.disable');
+    const openLocal = async (path) => {
+      const url = localOrigin + path;
+      await page.send('Page.navigate', { url });
+      await waitFor(() => page.evaluate('location.href === ' + JSON.stringify(url)
+        + ' && document.querySelector("#header-wallet-button")?.getAttribute("aria-label") === "Connect local wallet"'), 'local wallet');
+      await page.click('#header-wallet-button');
+      await waitFor(async () => (await page.text('#header-wallet-status')).includes('Verified local'), 'verified wallet');
+      await page.setField('#domain-label', 'studio');
+      await page.click('#domain-search-form button');
+      await waitFor(async () => (await page.text('#search-results')).includes('studio.test'), 'verified availability');
+    };
+    await openLocal('/index.html');
+    assert.match(await page.text('#header-wallet-status'), /MockMoop test token · 10%/);
+    assert.match(await page.text('#search-results'), /studio.exampleNFT owner · 0xf39f.*Payment · Unresolved/);
+    assert.match(await page.text('#search-results'), /0.04 ETH standard0.036 ETH/);
+    assert.equal(await page.evaluate('document.querySelector("#search-results button") === null'), true);
+    for (const width of [320, 390, 1440]) {
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width <= 430 });
+      assert.deepEqual(await page.evaluate('(' + inspectVisibleLayout.toString() + ')()'), []);
+    }
+    await page.click('#header-wallet-button');
+    assert.equal(await page.text('#search-results'), '');
+    assert.doesNotMatch(await page.text('#header-wallet-status'), /0x|10%/);
+    await openLocal('/pages/domains.html?account=2');
+    assert.match(await page.text('#header-wallet-status'), /Standard price/);
+    assert.doesNotMatch(await page.text('#search-results'), /0.036/);
+    await page.setField('#domain-extension', '.invalid');
+    await waitFor(async () => (await page.text('#search-results')).includes('studio.invalid'), 'filtered result');
+    assert.doesNotMatch(await page.text('#search-results'), /studio.test/);
+    await page.click('#header-wallet-button');
+    assert.equal(await page.evaluate('localStorage.getItem("domain-demo:state-v2")'), null);
+    console.log('Passed isolated Anvil search, ownership, payment, eligibility, disconnect and layout checks.');
+  }
+  }
   assert.deepEqual([...externalRequests], []);
   assert.deepEqual([...browserErrors], []);
 } finally {
@@ -657,7 +746,7 @@ try {
   await rm(browserProfile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
 }
 await new Promise((written) => {
-  process.stdout.write('PASS: both themes, layout and accessibility, search filters, open ETH registration, optional MOOP discount, concurrent checkout, records, transfer, legacy data and request isolation.\n', written);
+  process.stdout.write(pickerOrigin ? "PASS isolated picker probe.\n" : process.env.YOURDOMAIN_READINESS ? 'PASS readiness browser checks.\n' : process.env.YOURDOMAIN_LAB_TEST === '1' ? 'PASS local browser integration.\n' : 'PASS: both themes, layout and accessibility, search filters, open ETH registration, optional MOOP discount, concurrent checkout, records, transfer, legacy data and request isolation.\n', written);
 });
 process.exit(0);
 /* === BROWSER CHECKS END === */

@@ -1,20 +1,21 @@
 /* === DESIGN TOKENS START === */
 :root {
   color-scheme: dark;
-  --paper: #101820;
-  --surface: #1c2933;
-  --ink: #f2f5f6;
-  --muted: #b1c1cb;
-  --line: #354650;
-  --button-ink: #101820;
-  --accent: #6dd9be;
-  --highlight: #203d40;
+  --paper: #030b19;
+  --surface: #091b30;
+  --ink: #f4f9ff;
+  --muted: #b6cbde;
+  --line: #29465e;
+  --button-ink: #02161f;
+  --accent: #42f5da;
+  --highlight: #103636;
   --control-line: #718897;
   --error: #ffaaa5;
   --warning: #ebc48f;
-  --page-width: 66rem;
+  --page-width: 75rem;
   --gutter: .875rem;
-  --radius: .625rem;
+  --radius: 1.1rem;
+  --glow: color-mix(in srgb, var(--accent) 22%, transparent);
   --touch-size: 2.75rem;
 }
 :root[data-theme="fuchsia"] {

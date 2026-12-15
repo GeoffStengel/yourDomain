@@ -8,7 +8,8 @@ export function isDemoAddress(value) {
 export function resolveDemoPaymentAddress(name, holdings) {
   if (!describeDomain(name)) return null;
   const domain = holdings.find((holding) => holding.name === name);
-  return isDemoAddress(domain?.ownerAddress) ? domain.ownerAddress : null;
+  // Legacy receivingAddress was a comparison example, never a payment instruction.
+  return !domain?.recipient && isDemoAddress(domain?.paymentAddress) ? domain.paymentAddress : null;
 }
 /* === DEMO PAYMENT RESOLUTION END === */
 
@@ -16,7 +17,7 @@ export function resolveDemoPaymentAddress(name, holdings) {
 export function resolveDemoDomainRecords(domain) {
   return {
     contentReference: typeof domain.contentReference === 'string' ? domain.contentReference : '',
-    receivingAddress: typeof domain.receivingAddress === 'string' ? domain.receivingAddress : '',
+    receivingAddress: isDemoAddress(domain.paymentAddress) && !domain.recipient ? domain.paymentAddress : '',
   };
 }
 

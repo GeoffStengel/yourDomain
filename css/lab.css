@@ -1,0 +1,42 @@
+/* === LOCAL PRACTICE START === */
+.lab-review {
+  margin: auto;
+  width: min(32rem, 92vw);
+  max-height: 88dvh;
+  color: var(--ink);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+.lab-review::backdrop { background: #010811cc; }
+.lab-review > * + * { margin-top: .8rem; }
+.lab-review button { width: 100%; }
+.lab-progress, .search-result > div { min-width: 0; overflow-wrap: anywhere; }
+.lab-progress .wallet-controls, .search-result .wallet-controls { margin-top: .65rem; }
+.lab-help { padding-inline: .8rem; font-size: .925rem; }
+.lab-help p { margin-block: .4rem; }
+.lab-help summary { padding-block: .6rem; }
+.lab-help label { margin-top: .4rem; }
+.lab-help .wallet-controls { margin-bottom: .75rem; }
+.lab-help .wallet-controls select { flex: 1 1 13rem; }
+#header-wallet-status:not(:empty) { margin-top: .25rem; font-size: .9rem; }
+#header-wallet-button[aria-busy="true"] { cursor: progress; }
+.lab-help select { max-width: 26rem; }
+.lab-help summary, .search-records summary { min-height: var(--touch-size); }
+.lab-progress { scroll-margin-block: 1rem; }
+.lab-progress button, .search-result button, .lab-review button { white-space: normal; }
+#lab-notice:empty { display: none; }
+#lab-notice .button { margin-block: .5rem; }
+@media (max-width: 36rem) {
+  .lab-review { padding: 1rem; }
+  .lab-progress .wallet-controls button, .search-result .wallet-controls button { flex: 1 1 100%; }
+  .results-panel .section-heading { flex-wrap: wrap; }
+}
+#providers button, #wallet-status, .lab-review .button { white-space: normal; overflow-wrap: anywhere; }
+#choices button + button { margin-top: .5rem; }
+.lab-review .button { width: 100%; }
+.verified-preview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow-y: auto; }
+.verified-preview:empty { display: none; }
+.search-records input { max-width: 100%; }
+.search-records button { white-space: normal; }
+/* === LOCAL PRACTICE END === */

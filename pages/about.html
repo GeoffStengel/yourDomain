@@ -6,10 +6,12 @@
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <title>How it works | YourDomain</title>
   <!-- THEME BOOTSTRAP START -->
   <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
   <!-- THEME BOOTSTRAP END -->
+  <link rel="stylesheet" href="../css/artwork.css">
   <link rel="stylesheet" href="../css/style.css">
   <script type="module" src="../js/app.js"></script>
 </head>
@@ -18,47 +20,66 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner page-width">
-      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
-      <div id="header-actions"></div>
-    </div>
-    <nav class="primary-nav page-width" aria-label="Main navigation">
+      <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 28 20 19 38 28 20 38Z" fill="#2785ff"/><path d="M2 20 20 11 38 20 20 30Z" fill="#775fff"/><path d="M2 12 20 2 38 12 20 22Z" fill="currentColor"/><path d="m3 20 17 10 17-10M3 28l17 10 17-10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Your<span>Domain</span></span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
         <a href="../index.html">Discover</a>
         <a href="../pages/dashboard.html">My domains</a>
         <a href="../pages/about.html" aria-current="page">How it works</a>
-        <a href="../pages/checkout.html" class="cart-nav-link">Cart</a>
-    </nav>
+      </nav>
+      <div id="header-actions"></div>
+      <a href="../pages/checkout.html" class="cart-nav-link" aria-label="Cart"><span data-icon="cart"></span><span class="cart-text">Cart</span><span id="cart-count" hidden></span></a>
+    </div>
   </header>
   <p id="header-wallet-status" class="page-width status" role="status"></p>
   <!-- SITE NAVIGATION END -->
 
   <!-- PAGE CONTENT START -->
 
-  <main id="main-content" class="page-width page-main" tabindex="-1">
-    <div class="page-heading"><h1>How ownership works</h1><p>These are the intended production properties. Checkout, wallet activity and ownership are simulated in this prototype.</p></div>
-    <div class="editorial-grid">
-      <section class="panel"><h2>Purchase outright</h2><p>The proposed production design is open to everyone. Pay once in ETH for a non-expiring domain, with gas separate. MOOP can reduce the registration fee and ownership rights are identical at either price.</p></section>
-      <section class="panel" id="ownership-security"><h2>Manage with your wallet</h2><p>There are no annual renewals. Only the owner can update records, and ERC-721 owners and their authorized operators can transfer. These actions may use gas and do not require MOOP.</p></section>
-      <section class="panel"><h2>Make your site accessible</h2><p>Visitors may need compatible software or an HTTPS gateway. The blockchain would hold the website reference. IPFS providers keep files available and IPNS publishers keep mutable pointers current.</p></section>
-    </div>
-    <section class="home-section artwork-section" id="artwork" aria-labelledby="artwork-heading">
-      <figure class="artwork-preview">
-        <img id="artwork-preview" data-domain-name="studio.example" width="500" height="400" alt="NFT artwork concept for studio.example">
-        <figcaption>Browser-generated artwork preview</figcaption>
-      </figure>
-      <div>
-        <h2 id="artwork-heading">On-chain NFT metadata</h2>
-        <p>Production requires ERC-721 metadata and artwork to be generated entirely on-chain. This preview builds the example JSON and SVG in your browser.</p>
-        <details><summary>Inspect example JSON metadata</summary><pre id="metadata-preview" tabindex="0" aria-label="Example JSON metadata"></pre></details>
-        <details><summary>Inspect example token URI</summary><pre id="token-uri-preview" tabindex="0" aria-label="Example token URI"></pre></details>
+  <main id="main-content" tabindex="-1">
+    <div class="panorama page-banner">
+      <div class="page-width">
+        <h1>How Ownership <span>Works</span></h1>
+        <p>Permanent domain ownership in three steps.</p>
       </div>
-    </section>
+    </div>
+    <div class="page-width section-stack guide">
+      <ol class="plain-list steps">
+        <li class="panel"><span class="step-art" data-icon="search"></span><div><h2>Choose a domain</h2><p>Search for a name and choose an extension that fits your idea.</p></div></li>
+        <li class="panel"><span class="step-art"><svg viewBox="0 0 40 64" aria-hidden="true"><path fill="#ddffff" d="M20 0 1 32 20 24Z"/><path fill="#5fffe8" d="M20 0 39 32 20 24Z"/><path fill="#32cfc5" d="M1 32 20 24V43Z"/><path fill="#128ca9" d="M39 32 20 24V43Z"/><path fill="#adfff5" d="M1 36 20 47V64Z"/><path fill="#39dfde" d="M39 36 20 47V64Z"/></svg></span><div><h2>Pay once with ETH</h2><p>Pay the registration fee once. Hold 1 MOOP or more for an optional 10% discount.</p></div></li>
+        <li class="panel"><span class="step-art" data-icon="infinity"></span><div><h2>Own it forever</h2><p>Receive an ERC-721 NFT in your wallet. No renewals, no expiry.</p></div></li>
+      </ol>
+      <div class="guide-panels">
+        <section class="panel artwork-section" id="artwork" aria-labelledby="artwork-heading">
+          <figure class="artwork-preview">
+            <img id="artwork-preview" data-domain-name="studio.example" width="500" height="400" alt="NFT artwork concept for studio.example">
+          </figure>
+          <div>
+            <h2 id="artwork-heading">On-Chain NFT Metadata</h2>
+            <p>The ERC-721 design generates artwork and metadata on-chain. This demo creates the SVG and JSON in your browser.</p>
+            <details><summary>Inspect example JSON metadata</summary><pre id="metadata-preview" tabindex="0" aria-label="Example JSON metadata"></pre></details>
+            <details><summary>Inspect example token URI</summary><pre id="token-uri-preview" tabindex="0" aria-label="Example token URI"></pre></details>
+          </div>
+        </section>
+        <section class="panel access"><h2>Website &amp; Access</h2>
+          <ul class="plain-list">
+            <li><span data-icon="globe"></span><div><h3>Reach your website</h3><p>Visitors need a compatible browser, resolver or HTTPS gateway.</p></div></li>
+            <li><span data-icon="layers"></span><div><h3>Keep content available</h3><p>Pin files on IPFS to keep them online. Update an IPNS pointer when the content changes.</p></div></li>
+            <li><span data-icon="bolt"></span><div><h3>Plan for gas</h3><p>Ethereum mainnet is the intended network. Gas is separate and varies for registrations, updates and transfers.</p></div></li>
+          </ul>
+        </section>
+      </div>
+      <details id="ownership-security"><summary><span data-icon="shield"></span>Ownership &amp; payment security</summary>
+        <p>Only the owner can set records. The owner or an approved operator can transfer the NFT. A transfer clears both records. Only an explicit payment record can receive payments through a compatible app. Never substitute the NFT owner.</p>
+        <p>This local simulation does not connect a real wallet, publish content or send ETH.</p>
+      </details>
+    </div>
   </main>
   <!-- PAGE CONTENT END -->
 
   <!-- SITE FOOTER START -->
   <footer class="site-footer">
     <div class="page-width site-footer-inner">
-      <p>Prototype v0.3.2 · Local simulation</p>
+      <p>Prototype v0.9.1 · Local simulation</p>
       <nav aria-label="Footer navigation">
         <a href="../pages/about.html#ownership-security">Security</a>
         <a href="../pages/support.html">Documentation</a>

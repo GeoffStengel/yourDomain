@@ -4,18 +4,18 @@ Local observations on 14 December 2026. Windows x64 reported OS build 10.0.26300
 
 ## Existing commands
 
-The active Git and Node.js installations are listed first. A second pair lives inside the Codex application runtime. Here `R` abbreviates `C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\dependencies`. Application-managed paths may change on update. Resolve and record executable paths again before building.
+The active Git and Node.js installations are listed first. The second pair came from an application-managed runtime, abbreviated as `R`. Resolve executable paths again before building.
 
 | Command | Observed version | Executable or entry point |
 | --- | --- | --- |
-| Git | 2.46.0.windows.1 | `C:\Program Files\Git\cmd\git.exe` |
-| Node.js | v22.15.0 | `C:\Program Files\nodejs\node.exe` |
-| npm | 10.9.2 | `C:\Program Files\nodejs\npm.cmd`. PowerShell also resolves `C:\Program Files\nodejs\npm.ps1`. |
-| npx | 10.9.2 | `C:\Program Files\nodejs\npx.cmd` |
+| Git | 2.46.0.windows.1 | `%ProgramFiles%\Git\cmd\git.exe` |
+| Node.js | v22.15.0 | `%ProgramFiles%\nodejs\node.exe` |
+| npm | 10.9.2 | `%ProgramFiles%\nodejs\npm.cmd`. PowerShell also resolves `%ProgramFiles%\nodejs\npm.ps1`. |
+| npx | 10.9.2 | `%ProgramFiles%\nodejs\npx.cmd` |
 | Python | 3.12.5 | `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` |
-| Windows PowerShell | 5.1.26100.10248 | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` |
-| Git Bash | 5.2.26(1)-release | `C:\Program Files\Git\bin\bash.exe` and `C:\Program Files\Git\usr\bin\bash.exe` |
-| Git-bundled GnuPG | 2.4.5-unknown | `C:\Program Files\Git\usr\bin\gpg.exe` |
+| Windows PowerShell | 5.1.26100.10248 | `%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe` |
+| Git Bash | 5.2.26(1)-release | `%ProgramFiles%\Git\bin\bash.exe` and `%ProgramFiles%\Git\usr\bin\bash.exe` |
+| Git-bundled GnuPG | 2.4.5-unknown | `%ProgramFiles%\Git\usr\bin\gpg.exe` |
 | Bundled Git | 2.56.0.windows.4 | `R\native\git\cmd\git.exe` |
 | Bundled Node.js | v24.24.0 | `R\node\bin\node.exe` |
 | Bundled PowerShell | 7.7.0 | `R\native\powershell\pwsh.exe` |

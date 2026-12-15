@@ -6,10 +6,12 @@
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
-  <title>Search domains | YourDomain</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Discover | YourDomain</title>
   <!-- THEME BOOTSTRAP START -->
   <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
   <!-- THEME BOOTSTRAP END -->
+  <link rel="stylesheet" href="./css/artwork.css">
   <link rel="stylesheet" href="./css/style.css">
   <script type="module" src="./js/app.js"></script>
 </head>
@@ -18,87 +20,69 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner page-width">
-      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
-      <div id="header-actions"></div>
-    </div>
-    <nav class="primary-nav page-width" aria-label="Main navigation">
+      <a class="brand" href="./index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 28 20 19 38 28 20 38Z" fill="#2785ff"/><path d="M2 20 20 11 38 20 20 30Z" fill="#775fff"/><path d="M2 12 20 2 38 12 20 22Z" fill="currentColor"/><path d="m3 20 17 10 17-10M3 28l17 10 17-10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Your<span>Domain</span></span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
         <a href="./index.html" aria-current="page">Discover</a>
         <a href="./pages/dashboard.html">My domains</a>
         <a href="./pages/about.html">How it works</a>
-        <a href="./pages/checkout.html" class="cart-nav-link">Cart</a>
-    </nav>
+      </nav>
+      <div id="header-actions"></div>
+      <a href="./pages/checkout.html" class="cart-nav-link" aria-label="Cart"><span data-icon="cart"></span><span class="cart-text">Cart</span><span id="cart-count" hidden></span></a>
+    </div>
   </header>
   <p id="header-wallet-status" class="page-width status" role="status"></p>
   <!-- SITE NAVIGATION END -->
 
   <!-- PAGE CONTENT START -->
 
-  <main id="main-content" class="page-width page-main section-stack" tabindex="-1">
-      <section class="search-panel" aria-labelledby="home-heading">
-        <h1 id="home-heading">Find <span>your domain.</span></h1>
-        <p>One purchase. Permanent ownership.</p>
-        <form id="domain-search-form" class="domain-search-form" data-checkout-url="./pages/checkout.html">
+  <main id="main-content" tabindex="-1" class="discover">
+    <!-- PLANETARY SEARCH START -->
+    <section class="search-panel panorama" aria-labelledby="home-heading">
+      <h1 id="home-heading">Your Name. Your Domain. <span>Your Internet.</span></h1>
+      <p>Buy once. Own permanently. <strong>No renewals.</strong></p>
+      <form id="domain-search-form" class="domain-search-form" data-checkout-url="./pages/checkout.html">
           <div class="search-field">
-            <input id="domain-label" aria-label="Search for a name" name="label" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Domain name" aria-describedby="search-hint search-status">
+            <div class="query"><span data-icon="search"></span><input id="domain-label" aria-label="Search for a name" name="label" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Find your domain name…" aria-describedby="search-hint search-status"></div>
             <select id="domain-extension" aria-label="Extension"><option value="">All extensions</option></select>
             <button type="submit" aria-label="Search domains">Search</button>
           </div>
-          <p class="field-hint" id="search-hint">Local demo · Enter the name without its extension.</p>
+          <p class="field-hint" id="search-hint">Local demo · Enter a name without the extension.</p>
           <p id="search-status" class="status" role="status"></p>
         </form>
-        <noscript><p>Enable JavaScript to use the local registration demo.</p></noscript>
-      </section>
-
+      <noscript><p>Enable JavaScript to use the local registration demo.</p></noscript>
+    </section>
+    <!-- PLANETARY SEARCH END -->
+    <div class="page-width section-stack">
       <section class="panel results-panel" id="search-results-section" aria-labelledby="search-results-heading" hidden>
         <div class="section-heading"><h2 id="search-results-heading">Demo results</h2><a class="button button-secondary" id="review-cart-link" href="./pages/checkout.html">Review cart</a></div>
         <ul class="plain-list" id="search-results"></ul>
         <p id="search-cart-status" class="status" role="status"></p>
       </section>
-
-      <section class="ownership-facts" aria-labelledby="ownership-facts-heading">
-        <h2 id="ownership-facts-heading" class="field-hint">Production design · Demo discount</h2>
+      <section class="ownership-facts" aria-label="Ownership model">
         <dl class="fact-grid">
-          <div class="panel"><dt>100%</dt><dd>On-chain ownership</dd></div>
-          <div class="panel"><dt>20%</dt><dd>Optional MOOP discount</dd></div>
-          <div class="panel"><dt>ETH</dt><dd>One-time payment</dd></div>
+          <div><dt><span data-icon="link"></span>100% On-Chain</dt><dd>ERC-721 ownership</dd></div>
+          <div><dt><span data-icon="infinity"></span>No Renewals</dt><dd>One-time ETH payment</dd></div>
+          <div><dt><span data-icon="tag"></span>10% MOOP Discount</dt><dd>Hold 1+ MOOP (optional)</dd></div>
         </dl>
       </section>
-
       <section class="extension-catalog" aria-labelledby="extensions-heading">
-        <div class="section-heading"><h2 id="extensions-heading">Explore domains</h2><a class="touch-link text-link" href="./pages/domains.html#extensions">View all</a></div>
+        <div class="section-heading"><h2 id="extensions-heading"><span data-icon="grid"></span>Explore Extensions</h2><a class="touch-link text-link" href="./pages/domains.html#extensions">View all<span data-icon="arrow"></span></a></div>
         <ul id="extension-pricing" class="plain-list extension-grid"></ul>
       </section>
-
-      <section class="panel pricing-panel" aria-labelledby="pricing-heading">
-        <h2 id="pricing-heading">Simple, transparent pricing</h2>
-        <p>In the demo, shorter names cost more across every extension. Save 20% with 1 MOOP. Network gas is separate.</p>
-        <dl id="price-examples" class="price-examples"></dl>
-        <details><summary>Full experimental price schedule</summary><dl id="experimental-price-schedule" class="price-schedule"></dl><p class="field-hint">Production name lengths and prices are still under review.</p></details>
-      </section>
-
-      <!-- DOMAIN BENEFITS START -->
-      <ul class="plain-list benefits" aria-label="Proposed domain benefits">
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-          <strong>Receive payments</strong><span>Compatible apps can look up the owner’s ETH address.</span>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-          <strong>Publish a website</strong><span>Reach IPFS or IPNS content through a compatible resolver or gateway.</span>
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
-          <strong>Own permanently</strong><span>Keep your domain without renewals or ongoing MOOP requirements.</span>
-        </li>
-      </ul>
-      <!-- DOMAIN BENEFITS END -->
+      <details class="pricing-panel">
+        <summary><span data-icon="coins"></span>Demo registration prices <span class="summary-note">One-time ETH fee + network gas</span></summary>
+        <p>Shorter names cost more. The same illustrative rates apply across extensions. Production prices are undecided.</p>
+        <dl id="experimental-price-schedule" class="price-schedule"></dl>
+        <p>Holding at least 1 MOOP gives a 10% registration discount. Gas is separate.</p>
+      </details>
+    </div>
   </main>
   <!-- PAGE CONTENT END -->
 
   <!-- SITE FOOTER START -->
   <footer class="site-footer">
     <div class="page-width site-footer-inner">
-      <p>Prototype v0.3.2 · Local simulation</p>
+      <p>Prototype v0.9.1 · Local simulation</p>
       <nav aria-label="Footer navigation">
         <a href="./pages/about.html#ownership-security">Security</a>
         <a href="./pages/support.html">Documentation</a>

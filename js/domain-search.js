@@ -7,9 +7,10 @@ import { onDemoStateChange, readDemoState } from './demo-storage.js';
 import { actionButton, byId, element } from './interface.js';
 
 /* === SEARCH AND EXTENSION CATALOG START === */
-export function initDomainSearch() {
+export function initDomainSearch(local) {
   const form = byId('domain-search-form');
-  if (!form) return;
+  const gallery = byId('dashboard-extensions');
+  if (!form && !gallery) return;
 
   const input = byId('domain-label');
   const extensionSelect = byId('domain-extension');
@@ -17,20 +18,24 @@ export function initDomainSearch() {
   const resultsList = byId('search-results');
   const searchStatus = byId('search-status');
   const cartStatus = byId('search-cart-status');
-  const extensionList = byId('extension-pricing');
+  const extensionList = gallery || byId('extension-pricing');
   const extensionButtons = new Map();
   let currentLabel = '';
 
-  for (const { suffix, description } of domainExtensions) {
-    const option = element('option', suffix);
-    option.value = suffix;
-    extensionSelect.append(option);
-
-    const button = actionButton(undefined, () => {
-      extensionSelect.value = extensionSelect.value === suffix ? '' : suffix;
-      updateExtensionSelection();
-      input.focus();
-    }, 'extension-select');
+  for (const { suffix, description, theme } of domainExtensions) {
+    let button;
+    if (gallery) {
+      button = element('a', undefined, 'extension-select');
+      button.href = '../index.html?extension=' + encodeURIComponent(suffix);
+    } else {
+      extensionSelect.append(new Option(suffix, suffix));
+      button = actionButton(undefined, () => {
+        extensionSelect.value = extensionSelect.value === suffix ? '' : suffix;
+        updateExtensionSelection();
+        input.focus();
+      }, 'extension-select');
+    }
+    button.dataset.art = theme;
     button.setAttribute('aria-label', 'Select ' + suffix + ' extension');
     const name = element('span', undefined, 'extension-name');
     const hint = element('span', description, 'field-hint');
@@ -38,7 +43,7 @@ export function initDomainSearch() {
     name.append(element('strong', suffix), hint);
     const price = element('span', undefined, 'extension-price');
     price.id = 'extension-price-' + suffix.slice(1);
-    price.append(element('strong', formatEth(pricingTiers.at(-1).feeWei)), element('span', 'From · one time', 'field-hint'));
+    price.append(local ? 'Demo from ' : 'From ', element('strong', formatEth(pricingTiers.at(-1).feeWei)));
     button.setAttribute('aria-describedby', hint.id + ' ' + price.id);
     button.append(name, price);
     const row = element('li', undefined, 'extension-row');
@@ -46,6 +51,10 @@ export function initDomainSearch() {
     extensionList.append(row);
     extensionButtons.set(suffix, button);
   }
+
+  if (gallery) return;
+  const requested = new URLSearchParams(location.search).get('extension');
+  if (extensionButtons.has(requested)) extensionSelect.value = requested;
 
   function updateExtensionSelection() {
     for (const [suffix, button] of extensionButtons) {
@@ -56,6 +65,7 @@ export function initDomainSearch() {
 
   function renderResults() {
     if (!currentLabel) return;
+    if (local) return local.search(currentLabel);
     const { owned, cart } = readDemoState();
     resultsList.replaceChildren();
     for (const { suffix } of domainExtensions) {
@@ -104,22 +114,28 @@ export function initDomainSearch() {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     currentLabel = normalizeDomainLabel(input.value);
+    if (local && currentLabel.startsWith('xn--')) currentLabel = '';
+    if (local && !currentLabel) local.clear();
     if (currentLabel) input.removeAttribute('aria-invalid');
     else input.setAttribute('aria-invalid', 'true');
     cartStatus.textContent = '';
-    resultsSection.hidden = !currentLabel;
-    searchStatus.textContent = currentLabel
-      ? 'Showing demo results for ' + currentLabel + '.'
-      : 'Enter 1–63 ASCII letters, numbers or internal hyphens, without an extension.';
+    resultsSection.hidden = !!local || !currentLabel;
+    searchStatus.textContent = local ? '' : 'Showing demo results for ' + currentLabel + '.';
+    if (!currentLabel) {
+      searchStatus.textContent = 'Enter 1–63 ASCII letters, numbers or internal hyphens, without an extension.'
+        + (local ? ' The xn-- prefix is reserved.' : '');
+    }
     renderResults();
   });
   input.addEventListener('input', () => {
-    if (!input.hasAttribute('aria-invalid')) return;
+    currentLabel = '';
+    local?.clear();
+    resultsSection.hidden = true;
     input.removeAttribute('aria-invalid');
     searchStatus.textContent = '';
   });
   extensionSelect.addEventListener('change', updateExtensionSelection);
-  onDemoStateChange(renderResults);
+  if (!local) onDemoStateChange(renderResults);
   updateExtensionSelection();
 }
 /* === SEARCH AND EXTENSION CATALOG END === */

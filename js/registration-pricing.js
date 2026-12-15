@@ -1,7 +1,7 @@
 /* === EXPERIMENTAL REGISTRATION PRICING START === */
 const weiPerEth = 10n ** 18n;
 export const oneMoopInBaseUnits = 10n ** 18n;
-export const moopDiscountBasisPoints = 2_000n;
+export const moopDiscountBasisPoints = 1_000n;
 
 export const pricingTiers = [
   { label: '1–2', maxLength: 2, feeWei: 200_000_000_000_000_000n },

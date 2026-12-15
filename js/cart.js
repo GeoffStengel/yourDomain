@@ -2,12 +2,12 @@ import { demoNetworkFeePerDomainWei, demoWalletAddress } from '../data/demo-cata
 import { describeDomain } from './domain-catalog.js';
 import { formatEth, priceRegistration } from './registration-pricing.js';
 import { onDemoStateChange, readDemoState, updateDemoState } from './demo-storage.js';
-import { actionButton, byId, element } from './interface.js';
+import { actionButton, byId, element, icon } from './interface.js';
 import { connectDemoWallet, demoMoopDiscountIssue, setDemoMoopBalance, verifyDemoDiscount } from './wallet-interface.js';
 
 /* === DEMO CART AND REGISTRATION START === */
-export function addDomainToCart({ name }) {
-  return updateDemoState((state) => {
+export async function addDomainToCart({ name }) {
+  const outcome = await updateDemoState((state) => {
     if (!describeDomain(name)) return { message: 'Enter a valid demo name.' };
     if (state.owned.some((domain) => domain.name === name)) return { message: name + ' is already registered in this demo.' };
     if (state.cart.some((domain) => domain.name === name)) return { message: name + ' is already in the demo cart.' };
@@ -15,6 +15,8 @@ export function addDomainToCart({ name }) {
     state.cart.push({ name });
     return { changed: true, message: name + ' added to your demo cart.' };
   });
+  if (outcome.changed) window.dispatchEvent(new Event('demo-cart-added'));
+  return outcome;
 }
 
 function getOrder(state, mode) {
@@ -58,7 +60,7 @@ function registerDemoDomains(state, reviewedOrder) {
 /* === DEMO CART AND REGISTRATION END === */
 
 /* === CHECKOUT INTERFACE START === */
-export function initCheckout() {
+export function initCheckout(showDemoHeader = true) {
   const cartList = byId('cart-items');
   const status = byId('checkout-status');
   const headerWalletStatus = byId('header-wallet-status');
@@ -66,7 +68,7 @@ export function initCheckout() {
   const headerWalletButton = actionButton(undefined,
     applyCheckoutUpdate(connectDemoWallet, headerWalletStatus), 'button-secondary');
   headerWalletButton.id = 'header-wallet-button';
-  headerWalletButton.append(headerWalletAction, element('span', ' wallet', 'wallet-action-suffix'));
+  headerWalletButton.append(icon('wallet'), headerWalletAction, element('span', 'Demo', 'demo-label'));
   const walletButton = byId('connect-demo-wallet');
   const modeSelect = byId('registration-price-mode');
   const balanceSelect = byId('demo-moop-balance');
@@ -93,6 +95,17 @@ export function initCheckout() {
     const walletAction = state.walletConnected ? 'Disconnect' : 'Connect';
     headerWalletAction.textContent = walletAction;
     headerWalletButton.setAttribute('aria-label', walletAction + ' wallet (demo)');
+    const count = byId('cart-count');
+    count.hidden = !state.cart.length;
+    count.textContent = state.cart.length;
+    count.parentNode.setAttribute('aria-label', 'Cart (' + state.cart.length + ')');
+    if (byId('wallet-state')) {
+      byId('wallet-state').textContent = state.walletConnected ? 'Connected' : 'Disconnected';
+      byId('account-address').textContent = state.walletConnected
+        ? demoWalletAddress.slice(0, 6) + '…' + demoWalletAddress.slice(-4) : 'Demo wallet';
+      byId('account-balance').textContent = !state.walletConnected ? '—'
+        : state.moopBalance === 'unavailable' ? 'Unavailable' : state.moopBalance + ' MOOP';
+    }
     if (!cartList) return;
 
     const mode = modeSelect.value === 'moop' ? 'moop' : 'standard';
@@ -144,7 +157,7 @@ export function initCheckout() {
     checkoutButton.disabled = !state.walletConnected || !order.payable.length || (usesDiscount && !state.discountVerified);
   }
 
-  byId('header-actions').append(headerWalletButton);
+  if (showDemoHeader) byId('header-actions').append(headerWalletButton);
   if (cartList) {
     walletButton.addEventListener('click', applyCheckoutUpdate(connectDemoWallet));
     modeSelect.addEventListener('change', () => {
@@ -161,6 +174,7 @@ export function initCheckout() {
       return applyCheckoutUpdate((state) => registerDemoDomains(state, order))();
     });
   }
+  window.addEventListener('demo-cart-added', render);
   onDemoStateChange(render);
   render();
   return render;

@@ -1,27 +1,150 @@
-/* === WIDE LAYOUT ENHANCEMENTS START === */
-@media (max-width: 22rem) {
-  .primary-nav a { padding-inline: .25rem; font-size: .8125rem; }
+/* === COMPACT AND WIDE LAYOUTS START === */
+@media (max-width: 29.99rem) {
+  .holding-row { grid-template-columns: 26% minmax(0,1fr) auto; row-gap: .65rem; }
+  .holding-row > div:nth-child(2) { grid-column: 2 / -1; }
+  .holding-row > button { grid-column: 3; grid-row: 2; margin: 0; padding-inline: .7rem; font-size: .85rem; }
+  .holding-row:has(button) .holding-details:not([open]) { grid-column: 1 / 3; grid-row: 2; }
+  .holding-details summary { font-size: .82rem; }
+  .holding-row:has(details[open]) > button { grid-column: 1 / -1; }
+  #add-another { padding-inline: .8rem; gap: .3rem; }
+  .find-suffix { display: none; }
+  #header-wallet-button { padding-inline: .5rem; font-size: .83rem; }
+  #header-wallet-button .icon { width: 1.15em; margin-right: .3em; }
 }
-
-@media (min-width: 23rem) {
-  .wallet-action-suffix { display: inline; }
+@media (max-width: 25.9rem) {
+  .demo-label { margin: 0; padding-block: 0; }
+  #header-wallet-button { display: grid; grid-template-columns: auto auto; padding-block: .15rem; }
+  #header-wallet-button .demo-label { grid-column: 1 / -1; justify-self: center; }
 }
-
-@media (min-width: 25rem) {
-  .search-field { grid-template-columns: minmax(0, 1fr) minmax(8.75rem, auto) auto; }
-  .search-field input { grid-column: auto; }
+@media (max-width: 25rem) {
+  :root { --gutter: .65rem; }
+  .extension-catalog .section-heading { gap: .2rem; }
+  .extension-catalog h2 { font-size: 1.08rem; }
+  .extension-catalog .text-link { font-size: .81rem; }
+  .extension-select { padding-left: 43%; }
+  .extension-select .field-hint { font-size: .8rem; }
 }
-
-@media (min-width: 44rem) {
+@media (max-width: 22.4rem) {
+  .brand { font-size: .96rem; }
+  .portfolio .section-heading h2 [data-icon] { display: none; }
+  .brand-mark { width: 1.15em; }
+  #header-wallet-button { font-size: .75rem; padding-inline: .35rem; }
+  .primary-nav a { padding-inline: .28rem; }
+  .extension-catalog h2 [data-icon] { display: none; }
+  .page-banner p { font-size: .85rem; }
+}
+@media (max-width: 42rem) {
+  .panorama {
+    background-image: linear-gradient(0deg,var(--paper),transparent 24%,#03112757 77%,#040e1c), var(--horizon);
+    background-size: 100% 100%, auto 100%;
+    background-position: center, 88% bottom;
+  }
+  .search-panel {
+    background-image: linear-gradient(0deg,var(--paper),transparent 19%, #04132b91 62%,#02091f70 82%,#040e1c), var(--horizon);
+    background-position: center, 74% bottom;
+  }
+  .page-banner p { max-width: 62%; }
+  .page-banner { background-image: linear-gradient(0deg,var(--paper),transparent 24%,#01112891 65%,#040e1c), var(--horizon); }
+  .fact-grid dt { min-height: 4.35rem; }
+  .benefits { grid-template-columns: 1fr; gap: .8rem; }
+  .benefits li { border: 0; display: flex; text-align: left; align-items: center; gap: 1rem; padding-inline: 1rem; }
+  .benefits strong { font-size: 1rem; }
+  .benefits div span { font-size: .875rem; }
+}
+@media (min-width: 30rem) {
+  .site-header-inner, #header-actions { gap: .75rem; }
+  .primary-nav { justify-content: center; gap: 1rem; }
+  .primary-nav a { padding-inline: 1em; }
+  #header-wallet-button { font-size: .95rem; padding-inline: 1rem; }
+  .holding-row { grid-template-columns: 22% 1fr auto; gap: 0 1rem; padding-bottom: 0; }
+  .holding-row > button { grid-column: 3; }
+  .holding-details:not([open]) { grid-column: 2 / -1; }
+  .holding-thumb { grid-row: span 2; margin-bottom: .65rem; }
+  .holding-row:has(details[open]) .holding-thumb { grid-row: 1; }
+}
+@media (min-width: 30rem) and (max-width: 34rem) {
+  .site-header-inner, #header-actions { gap: .35rem; }
+  #header-wallet-button { padding-inline: .6rem; font-size: .875rem; }
+}
+@media (min-width: 42.01rem) {
   :root { --gutter: 1.5rem; }
-  .primary-nav a { padding-inline: .65rem; }
-  .site-footer-inner { align-items: center; flex-direction: row; gap: .65rem; }
-  h1 { font-size: 2rem; }
-  .extension-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .extension-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .price-examples, .benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .checkout-layout, .dashboard-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .editorial-grid, .plain-list.card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .artwork-section { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 1rem; }
+  .cart-text { display: inline; }
+  #cart-count { position: static; }
+  .page-main .search-panel { padding-block: 2.6rem 2.2rem; }
+  .search-field { grid-template-columns: 1fr auto auto; border-radius: 4rem; gap: .8rem; padding: .6rem; }
+  .query { grid-column: auto; padding-left: 1rem; }
+  .query input { font-size: 1.25rem; }
+  .search-field button, .search-field select { min-height: 3.3rem; }
+  .search-field select { padding-right: .75rem; }
+  .fact-grid > div, .benefits li { display: grid; text-align: left; justify-content: center; padding-inline: .75rem; }
+  .fact-grid dt, .fact-grid dd { position: relative; padding-left: 3.3rem; }
+  .fact-grid dt [data-icon] { position: absolute; top: .2rem; left: 0; font-size: 1.8rem; }
+  .benefits li { grid-template-columns: auto auto; align-items: center; gap: .75rem; }
+  .benefits [data-icon] { margin: 0; font-size: 1.7rem; }
+  .summary-note { display: inline; float: right; font-weight: 450; color: var(--muted); }
+  .pricing-panel summary, .guide > details > summary { padding-block: 1rem; }
+  .extension-grid, .price-examples, .editorial-grid, .plain-list.card-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .extension-select { padding-block: 1.55rem; min-height: 9.7rem; gap: 1rem; }
+  .checkout-layout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #empty-dashboard { grid-template-columns: 45% 1fr; text-align: left; padding-block: 2rem; }
+  .artwork-section { grid-template-columns: minmax(0, 37%) minmax(0, 1fr); }
 }
-/* === WIDE LAYOUT ENHANCEMENTS END === */
+@media (min-width: 42.01rem) and (max-width: 61rem) {
+  .extension-select { padding: 8rem .5rem .9rem; align-items: center; text-align: center; gap: .5rem; }
+  .extension-select::before { width: 100%; height: 9rem; mask-image: linear-gradient(#000 60%, transparent); }
+  .extension-grid { gap: .7rem; }
+  .fact-grid dt, .fact-grid dd { padding-left: 2.35rem; }
+  .fact-grid dt [data-icon] { font-size: 1.4rem; }
+}
+@media (min-width: 61rem) {
+  .site-header-inner { min-height: 4.65rem; gap: 1.35rem; }
+  .primary-nav { width: auto; order: 0; gap: .3rem; margin-inline: auto; }
+  #header-actions { margin-left: 0; }
+  .dashboard-layout { grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr); }
+  .guide-panels { grid-template-columns: 1.35fr 1fr; }
+  .steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.45rem; }
+  .steps li:not(:last-child)::after { content: "→"; position: absolute; left: 100%; width: 2.45rem; text-align: center; color: var(--accent); font-size: 1.65rem; }
+  .steps li { padding-inline: 1rem; }
+  .steps p { min-height: 4.5em; }
+  .fact-grid, .benefits { padding-block: 1.3rem; }
+  .extension-grid { gap: 1.3rem; }
+}
+@media (min-width: 61rem) and (max-width: 68rem) {
+  .site-header-inner { gap: .7rem; }
+  .primary-nav a { padding-inline: .65rem; }
+}
+@media (min-width: 73rem) {
+  .primary-nav { gap: 1rem; }
+  .section-stack { gap: 1.65rem; }
+  .extension-select { min-height: 10rem; }
+  .artwork-section { grid-template-columns: 42% minmax(0,1fr); }
+}
+/* The headline and controls use natural height. Short screens get smaller gaps. */
+#home-heading { font-size: clamp(1.32rem, 6.5vw, 3.2rem); line-height: 1.01; }
+.discover > .search-panel { padding-block: 1.25rem .85rem; }
+.discover > .search-panel > p { margin-top: .45rem; }
+.discover .domain-search-form { margin-top: .9rem; }
+.discover #search-hint { margin-top: .45rem; }
+.discover > .section-stack { gap: .85rem; }
+.discover .extension-grid { margin-top: .4rem; }
+.discover .fact-grid { padding-block: .75rem; }
+@media (max-width: 42rem) {
+  #home-heading span { font-size: 1.2em; }
+  .discover > .search-panel { padding-block: 1rem .8rem; }
+  .discover .domain-search-form { margin-top: .75rem; }
+  .discover .fact-grid dt { min-height: 3.8rem; }
+  .discover .extension-grid { gap: .75rem; }
+}
+@media (min-width: 61rem) and (max-height: 50rem) {
+  #home-heading { font-size: 3rem; }
+  .discover > .search-panel { padding-block: 1rem .65rem; }
+  .discover > .section-stack { gap: .65rem; }
+  .discover .fact-grid { padding-block: .6rem; }
+  .discover .domain-search-form { margin-top: .75rem; }
+  .discover .search-field { padding: .45rem; }
+  .discover .search-field button, .discover .search-field select { min-height: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}
+/* === COMPACT AND WIDE LAYOUTS END === */

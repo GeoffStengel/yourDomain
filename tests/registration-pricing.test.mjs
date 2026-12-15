@@ -94,7 +94,7 @@ test('exact wei at every tier boundary, consistent with fixed base ratios', () =
     assert.equal(standardRegistrationFeeWei(label), expected);
     assert.equal(adjustableStandardFeeWei(label, referenceBaseFeeWei), expected);
     assert.equal(adjustableStandardFeeWei(label, referenceBaseFeeWei * 2n), expected * 2n);
-    assert.equal(priceRegistration(expected, 'moop').registrationFeeWei, expected * 4n / 5n);
+    assert.equal(priceRegistration(expected, 'moop').registrationFeeWei, expected * 9n / 10n);
   }
   for (const suffix of ['example', 'test', 'invalid']) {
     assert.equal(describeDomain('future.' + suffix).standardFeeWei, standardFeeWei);
@@ -113,7 +113,7 @@ test('canonical ASCII validation precedes length and pricing', () => {
 });
 
 test('integer discount floors savings, leaves a positive fee, and formats exact wei', () => {
-  for (const [base, savings, final] of [[1n, 0n, 1n], [4n, 0n, 4n], [5n, 1n, 4n], [101n, 20n, 81n]]) {
+  for (const [base, savings, final] of [[1n, 0n, 1n], [4n, 0n, 4n], [5n, 0n, 5n], [10n, 1n, 9n], [101n, 10n, 91n]]) {
     assert.deepEqual(priceRegistration(base, 'moop'), {
       standardFeeWei: base, discountWei: savings, registrationFeeWei: final,
     });

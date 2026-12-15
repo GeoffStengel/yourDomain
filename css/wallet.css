@@ -1,0 +1,39 @@
+/* Loaded only on the read-only app origin. */
+[data-wallet-app] .site-header-inner { position: relative; }
+.wallet-picker, .wallet-dropdown {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  box-shadow: 0 1rem 2rem #01081199;
+}
+.wallet-picker { width: min(30rem, 92vw); margin: auto; max-height: 88dvh; }
+.wallet-picker::backdrop { background: #010811cc; }
+.wallet-picker button { width: 100%; white-space: normal; }
+.wallet-picker > * + *, .wallet-picker button + button { margin-top: .65rem; }
+.wallet-dropdown {
+  position: absolute;
+  z-index: 20;
+  inset: 3.6rem 0 auto auto;
+  width: min(22rem, 100%);
+  max-height: calc(100dvh - 5rem);
+  font-size: .9rem;
+  padding: 1rem;
+}
+.wallet-dropdown > p:first-of-type { font: .82rem/1.45 monospace; user-select: all; }
+.wallet-dropdown > div { margin-top: .8rem; }
+.wallet-dropdown dl { margin-bottom: .6rem; }
+.wallet-dropdown dl div { display: flex; gap: .75rem; justify-content: space-between; }
+.wallet-dropdown dd { text-align: right; font-variant-numeric: tabular-nums; }
+.wallet-dropdown strong { color: var(--accent); }
+.account-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.account-actions button { flex: 1 1 auto; padding-inline: .5rem; font-size: .86rem; }
+#header-wallet-button.has-account::after { content: '▾'; margin-left: .4em; }
+@media (min-width: 42rem) {
+  .wallet-dropdown { right: 5rem; top: 100%; }
+}
+.account-small { display: none; }
+@media (max-width: 25.9rem) {
+  #header-wallet-button.has-account .icon, .account-wide { display: none; }
+  .account-small { display: inline; }
+  #header-wallet-button.has-account { font-size: .74rem; padding-inline: .32rem; }
+}

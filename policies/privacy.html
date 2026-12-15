@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JsPtC4jxnD990SQl6X4RUZvDWsYBRv2fqlD7HpqPgkw='; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <title>Privacy | YourDomain</title>
   <!-- THEME BOOTSTRAP START -->
   <script>try{if(localStorage.getItem('yourdomain-theme-preference')==='fuchsia')document.documentElement.dataset.theme='fuchsia'}catch{}</script>
@@ -18,15 +19,15 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner page-width">
-      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span>YourDomain</a>
-      <div id="header-actions"></div>
-    </div>
-    <nav class="primary-nav page-width" aria-label="Main navigation">
+      <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 28 20 19 38 28 20 38Z" fill="#2785ff"/><path d="M2 20 20 11 38 20 20 30Z" fill="#775fff"/><path d="M2 12 20 2 38 12 20 22Z" fill="currentColor"/><path d="m3 20 17 10 17-10M3 28l17 10 17-10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Your<span>Domain</span></span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
         <a href="../index.html">Discover</a>
         <a href="../pages/dashboard.html">My domains</a>
         <a href="../pages/about.html">How it works</a>
-        <a href="../pages/checkout.html" class="cart-nav-link">Cart</a>
-    </nav>
+      </nav>
+      <div id="header-actions"></div>
+      <a href="../pages/checkout.html" class="cart-nav-link" aria-label="Cart"><span data-icon="cart"></span><span class="cart-text">Cart</span><span id="cart-count" hidden></span></a>
+    </div>
   </header>
   <p id="header-wallet-status" class="page-width status" role="status"></p>
   <!-- SITE NAVIGATION END -->
@@ -42,7 +43,7 @@
   <!-- SITE FOOTER START -->
   <footer class="site-footer">
     <div class="page-width site-footer-inner">
-      <p>Prototype v0.3.2 · Local simulation</p>
+      <p>Prototype v0.9.1 · Local simulation</p>
       <nav aria-label="Footer navigation">
         <a href="../pages/about.html#ownership-security">Security</a>
         <a href="../pages/support.html">Documentation</a>
